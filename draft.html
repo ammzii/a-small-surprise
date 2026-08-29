@@ -26,6 +26,25 @@ body{
   padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
 }
 
+/* ---------- prelude ---------- */
+#prelude{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;text-align:center;
+  padding:calc(24px + env(safe-area-inset-top)) 28px calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 80% at 50% 20%, #14263f 0%, var(--navy) 70%);
+  transition:opacity .7s ease,visibility .7s}
+#prelude.gone{opacity:0;visibility:hidden}
+#prelude .pl1{font-family:'Karla';font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(244,248,255,.55);opacity:0;animation:plup .8s ease .2s forwards}
+#prelude .pl2{font-family:'Barlow Condensed';font-weight:700;font-size:clamp(28px,8vw,44px);
+  line-height:1.1;color:var(--white);opacity:0;animation:plup .8s ease .7s forwards}
+#prelude .pl3{font-family:'Karla';font-size:14px;font-style:italic;color:rgba(244,248,255,.6);
+  opacity:0;animation:plup .8s ease 1.3s forwards}
+#preludeGo{margin-top:18px;font-family:'Karla';font-size:12px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--volt);background:transparent;cursor:pointer;
+  border:1px solid rgba(200,245,66,.45);border-radius:3px;padding:13px 26px;min-height:44px;
+  opacity:0;animation:plup .8s ease 1.9s forwards;-webkit-tap-highlight-color:transparent}
+@keyframes plup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
 /* ---------- start gate ---------- */
 #gate{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:22px;text-align:center;
@@ -189,6 +208,14 @@ body.shake2{animation:shake2 .1s linear infinite}
 <div id="strobe"></div>
 <div id="confetti"></div>
 
+<!-- ========== prelude: his voice, before any draft branding ========== -->
+<div id="prelude">
+  <p class="pl1">oh, and also...</p>
+  <p class="pl2">regarding the whole draft thing.</p>
+  <p class="pl3">you might want to sit down for this one.</p>
+  <button id="preludeGo" type="button">go on &rarr;</button>
+</div>
+
 <!-- ========== start gate ========== -->
 <div id="gate">
   <span class="live"><span class="dot"></span>Live now</span>
@@ -270,8 +297,18 @@ const ROUNDS = 12;
 let AC=null, master=null;
 function initAudio(){
   try{
+    // iOS: route through media playback so the ringer/silent switch doesn't mute WebAudio
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+    const un=document.createElement('audio');
+    un.setAttribute('playsinline',''); un.loop=true; un.volume=0.01;
+    un.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==';
+    un.play().catch(()=>{});
     AC = new (window.AudioContext||window.webkitAudioContext)();
-    master = AC.createGain(); master.gain.value = 0.0001; master.connect(AC.destination);
+    if(AC.state==='suspended') AC.resume();
+    master = AC.createGain(); master.gain.value = 0.25; master.connect(AC.destination);
+    // unlock: play one silent sample inside the tap gesture
+    const b=AC.createBuffer(1,1,22050), s=AC.createBufferSource();
+    s.buffer=b; s.connect(AC.destination); s.start(0);
   }catch(e){ AC=null; }
 }
 function crowd(level){          // filtered noise swell = crowd roar
@@ -284,7 +321,7 @@ function crowd(level){          // filtered noise swell = crowd roar
   const bp = AC.createBiquadFilter(); bp.type='bandpass';
   bp.frequency.value = 500 + level*700; bp.Q.value = 0.7;
   const g = AC.createGain();
-  const peak = Math.min(0.06 + level*0.16, 0.5);
+  const peak = Math.min(0.14 + level*0.22, 0.55);
   g.gain.setValueAtTime(0.0001, AC.currentTime);
   g.gain.exponentialRampToValueAtTime(peak, AC.currentTime+0.06);
   g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+dur);
@@ -304,7 +341,7 @@ function horn(level){           // air horn for the late rounds
 }
 function setLoud(level){        // master volume climbs across the draft
   if(!AC) return;
-  const v = Math.min(0.12 + level*0.9, 1);
+  const v = Math.min(0.3 + level*0.7, 1);
   master.gain.setTargetAtTime(v, AC.currentTime, 0.3);
 }
 
@@ -436,9 +473,14 @@ function burst(){
   }
 }
 
+$('preludeGo').addEventListener('click', ()=>{
+  $('prelude').classList.add('gone');
+}, {once:true});
+
 $('go').addEventListener('click', ()=>{
   initAudio();
   if(AC && AC.state==='suspended') AC.resume();
+  crowd(0.15);                       // audible right away so the build-up registers
   $('gate').classList.add('gone');
   setTimeout(pick, 700);
 }, {once:true});

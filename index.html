@@ -192,7 +192,21 @@ body.open .garden-panel{animation:fadeup 1s ease 5.2s forwards}
   stroke-dasharray:100;transition:stroke-dashoffset 1.4s ease}
 .gd{opacity:0;transform-origin:center;transform-box:fill-box}
 body.open .gd{animation:bloomIn 1s cubic-bezier(.32,1.45,.45,1) forwards}
-#garden.thirsty{filter:saturate(.5) brightness(.85)}
+
+/* her plants shimmer softly so they read as hers; wilt tiers when unwatered */
+.wilt{transform-origin:50% 100%;transform-box:fill-box;transition:transform 1.2s ease;
+  animation:herglow 4.5s ease-in-out infinite}
+@keyframes herglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
+#garden.thirsty1{filter:saturate(.65) brightness(.92)}
+#garden.thirsty1 .wilt{transform:rotate(7deg)}
+#garden.thirsty2{filter:saturate(.3) brightness(.75)}
+#garden.thirsty2 .wilt{transform:rotate(16deg) scale(.96)}
+
+/* rain when she waters */
+.gdrop{position:absolute;top:16%;width:4px;height:7px;border-radius:50% 50% 60% 60%;z-index:3;
+  background:#a9d7f2;box-shadow:0 0 6px 1px rgba(169,215,242,.5);left:var(--dx);opacity:0;
+  pointer-events:none;animation:dropfall 1.1s ease-in forwards;animation-delay:var(--dd)}
+@keyframes dropfall{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(150px)}}
 
 .nextpage{display:inline-block;margin-top:26px;font-family:'Karla',sans-serif;font-size:12.5px;
   letter-spacing:.2em;text-transform:uppercase;color:var(--butter);text-decoration:none;
@@ -207,7 +221,7 @@ body.open footer{animation:fadeup 1s ease 5.0s forwards}
   *{animation-duration:.01ms !important;animation-delay:0s !important}
   .stem{stroke-dashoffset:0}
   .bloom,.leaf,.sprig,.note,.kicker,h1,.sub,.sub2,main,footer,.wrapf,.gd,.garden-panel{opacity:1 !important;transform:none !important}
-  .petal,.fly,.dust{display:none}
+  .petal,.fly,.dust,.gdrop{display:none}
 }
 </style>
 </head>
@@ -514,7 +528,8 @@ body.open footer{animation:fadeup 1s ease 5.0s forwards}
   <div class="garden-panel">
     <span class="gkick">Your garden now</span>
     <p class="gsub">This bouquet is alive, and it's yours. Come back every day or two to water it,
-      plant seeds, and watch new flowers of your own join it. They'll never die, but they do get thirsty.</p>
+      plant seeds, and watch new flowers of your own join it. Leave them too many days without water
+      and they'll start to fade on you, but they always come back when you do.</p>
     <div class="gbtns">
       <button id="waterBtn" type="button">&#128167; Water</button>
       <button id="seedBtn" type="button">&#127793; Plant a seed</button>
@@ -602,8 +617,10 @@ const FLOWERS={
   ran:()=>'<g fill="url(#butterG)">'+uses('p20',6)+'</g><g fill="#f0cd8d" transform="rotate(25)">'+uses('p12',5)+'</g><circle r="3.4" fill="var(--gold)"/><circle r="1.6" fill="#b98d3f"/>',
   rose:()=>'<g fill="url(#creamG)">'+uses('p26',6)+'</g><g fill="url(#creamG)" opacity=".95" transform="rotate(30)">'+uses('p16',6)+'</g><circle r="5.5" fill="#f4e7cc"/><circle r="1.4" fill="#cbb089"/>'
 };
-const SEED_M='<circle r="3" fill="#5a4670"/><path d="M0 -2 C-1.5 -6 1.5 -8 0 -11" stroke="var(--leaf)" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
-const SPROUT_M='<use href="#p12" fill="var(--leaf-deep)"/><path d="M-1 -3 C-7 -5 -9 -10 -8 -14 C-3 -12 -1 -8 -1 -3Z" fill="var(--leaf)"/><path d="M1 -3 C7 -5 9 -10 8 -14 C3 -12 1 -8 1 -3Z" fill="var(--leaf)"/>';
+const TAG_S='<path d="M8 -14 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2Z" fill="var(--butter)" opacity=".95"/>';
+const TAG_F='<path d="M17 -19 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8Z" fill="var(--butter)" opacity=".95"/>';
+const SEED_M='<circle r="3" fill="#5a4670"/><path d="M0 -2 C-1.5 -6 1.5 -8 0 -11" stroke="var(--leaf)" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+TAG_S;
+const SPROUT_M='<use href="#p12" fill="var(--leaf-deep)"/><path d="M-1 -3 C-7 -5 -9 -10 -8 -14 C-3 -12 -1 -8 -1 -3Z" fill="var(--leaf)"/><path d="M1 -3 C7 -5 9 -10 8 -14 C3 -12 1 -8 1 -3Z" fill="var(--leaf)"/>'+TAG_S;
 
 function renderGarden(newIdx){
   const g=document.getElementById('garden');
@@ -615,18 +632,35 @@ function renderGarden(newIdx){
     m+='<path class="gstem" data-off="'+off+'" pathLength="100" style="stroke-dashoffset:'+startOff+'" d="'+sl.d+'"/>';
     const dl=(i===newIdx)?0.15:(3.8+i*0.15);
     if(s.stage===0){
-      m+='<g transform="translate('+sl.p30[0]+' '+sl.p30[1]+')"><g class="gd" style="animation-delay:'+dl+'s">'+SEED_M+'</g></g>';
+      m+='<g transform="translate('+sl.p30[0]+' '+sl.p30[1]+')"><g class="wilt"><g class="gd" style="animation-delay:'+dl+'s">'+SEED_M+'</g></g></g>';
     }else if(s.stage===1){
-      m+='<g transform="translate('+sl.p70[0]+' '+sl.p70[1]+')"><g class="gd" style="animation-delay:'+dl+'s">'+SPROUT_M+'</g></g>';
+      m+='<g transform="translate('+sl.p70[0]+' '+sl.p70[1]+')"><g class="wilt"><g class="gd" style="animation-delay:'+dl+'s">'+SPROUT_M+'</g></g></g>';
     }else{
-      m+='<g transform="translate('+sl.end[0]+' '+sl.end[1]+') scale(.92) rotate('+s.rot+')"><g class="gd" style="animation-delay:'+dl+'s" filter="url(#fs)">'+FLOWERS[s.t](s.pal)+'</g></g>';
+      m+='<g transform="translate('+sl.end[0]+' '+sl.end[1]+') scale(.92) rotate('+s.rot+')"><g class="wilt"><g class="gd" style="animation-delay:'+dl+'s" filter="url(#fs)">'+FLOWERS[s.t](s.pal)+TAG_F+'</g></g></g>';
     }
   });
   g.innerHTML=m;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     g.querySelectorAll('.gstem').forEach(p=>{p.style.strokeDashoffset=p.getAttribute('data-off');});
   }));
-  g.classList.toggle('thirsty', !!(gst.lastWater && gst.slots.some(s=>s.stage===2) && daysSince(gst.lastWater)>=4));
+  // wilt tiers: getting thirsty at 3+ dry days, starting to die back at 5+
+  g.classList.remove('thirsty1','thirsty2');
+  if(gst.slots.length && gst.lastWater){
+    const dry=daysSince(gst.lastWater);
+    if(dry>=5) g.classList.add('thirsty2');
+    else if(dry>=3) g.classList.add('thirsty1');
+  }
+}
+function rainBurst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const w=document.querySelector('.bouquet-wrap');
+  for(let i=0;i<20;i++){
+    const d=document.createElement('div'); d.className='gdrop';
+    d.style.setProperty('--dx',(18+Math.random()*64)+'%');
+    d.style.setProperty('--dd',(Math.random()*0.6)+'s');
+    w.appendChild(d);
+    setTimeout(()=>d.remove(),2200);
+  }
 }
 function setStatus(html){document.getElementById('gstatus').innerHTML=html;}
 function refreshStatus(){
@@ -636,7 +670,11 @@ function refreshStatus(){
   if(grown)bits.push(grown+(grown===1?' flower':' flowers')+' grown by you');
   if(growing)bits.push(growing+' growing');
   if(!gst.slots.length)bits.push('plant your first seed whenever you are ready');
-  if(gst.lastWater && daysSince(gst.lastWater)>=4 && gst.slots.length)bits.push('they missed you');
+  if(gst.lastWater && gst.slots.length){
+    const dry=daysSince(gst.lastWater);
+    if(dry>=5)bits.push('they are fading without you... water them');
+    else if(dry>=3)bits.push('they are getting thirsty');
+  }
   setStatus(bits.join(' &middot; '));
   const wb=document.getElementById('waterBtn');
   wb.innerHTML=(gst.lastWater===dstr())?'&#128167; Watered today':'&#128167; Water';
@@ -649,7 +687,14 @@ document.getElementById('waterBtn').addEventListener('click',()=>{
   gst.slots.forEach(s=>{
     if(s.stage<2 && s.la!==today){s.stage++; s.la=today; grew++; if(s.stage===2)bloomed++;}
   });
-  gst.lastWater=today; gsave(gst); renderGarden(-1); goldBurst();
+  gst.lastWater=today; gsave(gst); renderGarden(-1); rainBurst(); goldBurst();
+  // her plants perk up while the rain falls
+  setTimeout(()=>{
+    document.querySelectorAll('#garden .wilt').forEach(w=>{
+      w.style.transform='scale(1.09)';
+      setTimeout(()=>{w.style.transform='';},520);
+    });
+  },250);
   if(bloomed)setStatus('a new flower just bloomed, and it is all yours &hearts;');
   else if(grew)setStatus('your seedling drank every drop');
   else if(already)setStatus('already watered today, but they loved the attention');
