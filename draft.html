@@ -48,8 +48,14 @@ body{
   50%{box-shadow:0 0 0 16px rgba(200,245,66,0);transform:scale(1.04)}}
 
 /* ---------- broadcast chrome ---------- */
-.shell{position:relative;z-index:2;max-width:520px;margin:0 auto;
+.shell{position:relative;z-index:2;max-width:1100px;margin:0 auto;
   padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
+.room{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+@media(min-width:900px){
+  .room{flex-direction:row;align-items:flex-start;gap:18px}
+  .side{flex:0 0 330px;position:sticky;top:12px}
+  .boardwrap{flex:1;min-width:0}
+}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
   border-bottom:2px solid var(--volt);padding-bottom:8px;margin-bottom:14px}
 .bar .name{font-family:'Archivo Black';font-size:15px;letter-spacing:.02em;text-transform:uppercase}
@@ -87,15 +93,54 @@ body{
 .ppos{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--volt);margin-top:5px}
 .pteam{font-family:'Karla';font-size:12px;color:rgba(244,248,255,.6);margin-top:5px}
 
-/* ticker of past picks */
-.board{margin-top:14px;border-top:1px solid rgba(244,248,255,.12);padding-top:10px;
-  max-height:190px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:5px}
-.row{display:flex;gap:9px;align-items:baseline;font-size:14px;
-  animation:slidein .3s ease;white-space:nowrap;overflow:hidden}
-@keyframes slidein{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
-.row .n{font-family:'Karla';font-size:10px;color:rgba(244,248,255,.4);width:44px;flex:0 0 auto;letter-spacing:.06em}
-.row .t{color:rgba(244,248,255,.55);flex:0 0 auto;font-weight:600}
-.row .p{color:var(--volt);font-weight:700;letter-spacing:.03em}
+/* Sleeper-style draft board */
+.boardwrap{border:1px solid #1c2434;border-radius:6px;background:#0b101c;padding:6px}
+.bhead{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:4px}
+.bh{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;
+  background:#10151f;border:1px solid #1e2637;border-radius:4px;min-width:0}
+.bh .av{width:22px;height:22px;border-radius:50%;background:#233049;display:flex;align-items:center;
+  justify-content:center;font-family:'Archivo Black';font-size:10px;color:var(--volt);flex:0 0 auto}
+.bh .tn{font-family:'Karla';font-size:8px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(244,248,255,.55);white-space:nowrap;overflow:hidden;max-width:100%}
+.bh.otc{border-color:var(--volt);box-shadow:0 0 0 1px var(--volt)}
+.bh.otc .av{background:var(--volt);color:#0b1220}
+.bgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.cell{position:relative;min-height:36px;border-radius:4px;background:#10151f;border:1px solid #1c2434;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;color:#fff}
+@media(min-width:900px){.cell{min-height:48px}}
+.cell .pk{position:absolute;top:2px;left:3px;font-family:'Karla';font-size:7px;font-weight:600;
+  opacity:.75;letter-spacing:.04em}
+.cell .nm{font-family:'Archivo Black';font-size:clamp(7px,1.5vw,12px);line-height:1;letter-spacing:.02em}
+.cell .ps{font-family:'Karla';font-size:clamp(6px,1.2vw,9px);font-weight:600;opacity:.8;letter-spacing:.08em}
+.cell.hit{animation:cellin .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cellin{0%{transform:scale(.5);filter:brightness(2)}100%{transform:scale(1);filter:none}}
+/* phone: the grid folds away and a scrappy vertical pick feed drops from the top */
+.feed{display:none;flex-direction:column;gap:7px}
+.feedrow{display:flex;align-items:center;gap:11px;padding:9px 11px;background:#10151f;
+  border:1px solid #1c2434;border-radius:6px;animation:rowin .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rowin{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1}}
+.poschip{width:40px;height:40px;border-radius:6px;flex:0 0 auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;color:#fff}
+.poschip b{font-family:'Archivo Black';font-size:10px;font-weight:400;letter-spacing:.02em}
+.poschip span{font-family:'Karla';font-size:7.5px;font-weight:600;opacity:.85;letter-spacing:.04em}
+.frmain{min-width:0;flex:1}
+.frname{display:block;font-family:'Archivo Black';font-size:15px;letter-spacing:.01em;line-height:1.1}
+.frteam{display:block;font-family:'Karla';font-size:10.5px;color:rgba(244,248,255,.55);margin-top:2px}
+.frflair{font-family:'Karla';font-size:10.5px;font-weight:600;color:var(--volt);text-align:right;
+  letter-spacing:.04em;white-space:nowrap}
+.frpic{width:34px;height:44px;border-radius:4px;object-fit:cover;flex:0 0 auto;
+  border:1px solid rgba(200,245,66,.3);background:#0b1220}
+@media(max-width:899px){
+  .boardwrap{display:none}
+  .feed{display:flex}
+}
+.c-qb{background:#ef4a63;border-color:#ef4a63}
+.c-rb{background:#00b39c;border-color:#00b39c}
+.c-wr{background:#4d9fff;border-color:#4d9fff}
+.c-te{background:#ffae58;border-color:#ffae58;color:#141414}
+.c-flex{background:#a05ce8;border-color:#a05ce8}
+.c-cap{background:#ffcb3d;border-color:#ffcb3d;color:#141414}
+.c-mvp{background:var(--volt);border-color:var(--volt);color:#0b1220}
 
 /* analyst chatter */
 .chatter{margin-top:12px;font-family:'Karla';font-size:12.5px;line-height:1.55;color:rgba(244,248,255,.7);
@@ -135,6 +180,7 @@ body.shake2{animation:shake2 .1s linear infinite}
 @media (prefers-reduced-motion:reduce){
   body.shake,body.shake2{animation:none}
   .conf{display:none}
+  .cell.hit{animation:none}
 }
 </style>
 </head>
@@ -163,22 +209,31 @@ body.shake2{animation:shake2 .1s linear infinite}
     <div class="onclock" id="onclock">On the clock — Team 1</div>
   </div>
 
-  <div class="card" id="card">
-    <div class="shot">
-      <div class="fallback" id="fb">Z<small>Photo pending</small></div>
-      <img id="shot" alt="" style="display:none">
+  <div class="room">
+    <div class="side">
+      <div class="card" id="card">
+        <div class="shot">
+          <div class="fallback" id="fb">Z<small>Photo pending</small></div>
+          <img id="shot" alt="" style="display:none">
+        </div>
+        <div class="meta">
+          <span class="tag" id="tag">Round 1 · Pick 1</span>
+          <div class="pname" id="pname">Zainy</div>
+          <div class="ppos" id="ppos">WR1 · Overall #1</div>
+          <div class="pteam" id="pteam">Selected by Team 1</div>
+        </div>
+      </div>
+
+      <div class="chatter" id="chatter">"We're underway. Team 1 is on the clock…"</div>
     </div>
-    <div class="meta">
-      <span class="tag" id="tag">Round 1 · Pick 1</span>
-      <div class="pname" id="pname">Zainy</div>
-      <div class="ppos" id="ppos">WR1 · Overall #1</div>
-      <div class="pteam" id="pteam">Selected by Team 1</div>
+
+    <div class="boardwrap">
+      <div class="bhead" id="bhead"></div>
+      <div class="bgrid" id="bgrid"></div>
     </div>
+
+    <div class="feed" id="feed"></div>
   </div>
-
-  <div class="chatter" id="chatter">"We're underway. Team 1 is on the clock…"</div>
-
-  <div class="board" id="board"></div>
 </div>
 
 <!-- ========== finale ========== -->
@@ -187,7 +242,7 @@ body.shake2{animation:shake2 .1s linear infinite}
   <h2>I'd pick you<em>every time</em></h2>
   <div class="heart">♥</div>
   <p>Every round. Every team. Every year. There was never anyone else on my board.</p>
-  <a class="back" href="index.html">← back to your flowers</a>
+  <a class="back" href="note.html">one last thing →</a>
 </div>
 
 <script>
@@ -255,7 +310,31 @@ function setLoud(level){        // master volume climbs across the draft
 
 /* ---------------- elements ---------------- */
 const $ = id => document.getElementById(id);
-const card=$('card'), board=$('board'), strobe=$('strobe');
+const card=$('card'), strobe=$('strobe');
+
+/* Sleeper-style board: header slots + 120 empty cells, snake order */
+const POSCLS = {WR1:'c-wr',QB1:'c-qb',RB1:'c-rb',TE1:'c-te',FLEX:'c-flex',CAPTAIN:'c-cap',MVP:'c-mvp'};
+const bhead=$('bhead'), bgrid=$('bgrid'), cells=[];
+TEAMS.forEach((t,i)=>{
+  const h=document.createElement('div'); h.className='bh';
+  h.innerHTML=`<span class="av">${i+1}</span><span class="tn">${t}</span>`;
+  bhead.appendChild(h);
+});
+for(let i=0;i<ROUNDS*10;i++){
+  const d=document.createElement('div'); d.className='cell';
+  bgrid.appendChild(d); cells.push(d);
+}
+const colFor=(r,idx)=> (r%2===1) ? idx : 9-idx;   // snake draft
+function setOTC(c){ [...bhead.children].forEach((el,i)=>el.classList.toggle('otc',i===c)); }
+setOTC(0);
+
+/* phone feed: one scrappy row per pick, her photo popping in each */
+const feed=$('feed');
+const POSCOLOR={WR1:'#4d9fff',QB1:'#ef4a63',RB1:'#00b39c',TE1:'#ffae58',FLEX:'#a05ce8',CAPTAIN:'#ffcb3d',MVP:'#c8f542'};
+const POSDARK={TE1:1,CAPTAIN:1,MVP:1};
+const FLAIR=['😤 no hesitation','📈 elite value','🚨 again??','🤯 unprecedented','🔥 board on fire',
+  '📞 commish is calling','🫠 board = broken','🌪️ full chaos','😭 SOMEONE STOP THEM','💀 no notes',
+  '🏆 inevitable','♾️ forever'];
 
 /* photos: cycles through whatever files are sitting next to this page */
 const PHOTOS = ['zainy.jpg','zainy2.jpg'];
@@ -269,31 +348,50 @@ showPhoto(0);
 /* ---------------- draft engine ---------------- */
 let round=1, teamIdx=0, overall=1;
 
-function delayFor(r){                       // speeds up hard
-  return Math.max(150, 1000 * Math.pow(0.82, r-1));
+function delayFor(r){                       // speeds up HARD
+  return Math.max(90, 700 * Math.pow(0.74, r-1));
 }
 function pick(){
   const level = (round-1)/(ROUNDS-1);       // 0 → 1 intensity
-  const team = TEAMS[teamIdx];
+  const col = colFor(round, teamIdx);
+  const team = TEAMS[col];
+  const pos = POS[(round-1)%POS.length];
   showPhoto(overall - 1);
 
   // headline card
   $('tag').textContent = `Round ${round} · Pick ${teamIdx+1}`;
-  $('ppos').textContent = `${POS[(round-1)%POS.length]} · Overall #${overall}`;
+  $('ppos').textContent = `${pos} · Overall #${overall}`;
   $('pteam').textContent = `Selected by ${team}`;
   $('rdlabel').textContent = `Round ${round} of ${ROUNDS}`;
-  $('onclock').textContent = `On the clock — ${TEAMS[(teamIdx+1)%10]}`;
   $('clock').textContent = `0:0${Math.max(1, 8 - round)}`.slice(0,4);
   card.classList.remove('flash','pop'); void card.offsetWidth;
   card.classList.add('flash','pop');
 
-  // ticker
-  const row = document.createElement('div');
-  row.className='row';
-  row.innerHTML = `<span class="n">${round}.${String(teamIdx+1).padStart(2,'0')}</span>
-                   <span class="t">${team}</span><span class="p">ZAINY</span>`;
-  board.appendChild(row);
-  while(board.children.length > 9) board.removeChild(board.firstChild);
+  // board cell fills in
+  const cell = cells[(round-1)*10 + col];
+  cell.className = 'cell hit ' + (POSCLS[pos] || 'c-wr');
+  cell.innerHTML = `<span class="pk">${round}.${String(teamIdx+1).padStart(2,'0')}</span>
+                    <span class="nm">ZAINY</span><span class="ps">${pos}</span>`;
+
+  // phone feed row drops in from the top
+  const row=document.createElement('div');
+  row.className='feedrow';
+  row.style.transform='rotate('+(Math.random()*1.6-0.8).toFixed(2)+'deg)';
+  row.innerHTML=`<img class="frpic" src="${PHOTOS[(overall-1)%PHOTOS.length]}" alt="">`
+    +`<div class="poschip" style="background:${POSCOLOR[pos]};color:${POSDARK[pos]?'#141414':'#fff'}">`
+    +`<b>${pos}</b><span>${round}.${String(teamIdx+1).padStart(2,'0')}</span></div>`
+    +`<div class="frmain"><span class="frname">ZAINY</span><span class="frteam">${team} &middot; Overall #${overall}</span></div>`
+    +`<span class="frflair">${teamIdx===0?FLAIR[Math.min(round-1,FLAIR.length-1)]:''}</span>`;
+  feed.insertBefore(row,feed.firstChild);
+  while(feed.children.length>14)feed.removeChild(feed.lastChild);
+
+  // who's up next (snake)
+  const ni = teamIdx+1, nr = ni>=10 ? round+1 : round;
+  if(nr <= ROUNDS){
+    const nc = colFor(nr, ni>=10 ? 0 : ni);
+    $('onclock').textContent = `On the clock — ${TEAMS[nc]}`;
+    setOTC(nc);
+  }
 
   // sound + shake
   crowd(level); horn(level); setLoud(level);

@@ -77,7 +77,7 @@ body{
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
 
 /* ---------- main scene ---------- */
-main{position:relative;z-index:2;max-width:460px;margin:0 auto;
+main{position:relative;z-index:2;max-width:540px;margin:0 auto;
   padding:42px 20px 64px;text-align:center;opacity:0;transition:opacity 1.2s ease .3s}
 body.open main{opacity:1}
 .kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);opacity:0}
@@ -85,17 +85,33 @@ h1{font-family:'Fraunces',Georgia,serif;font-weight:300;letter-spacing:-.01em;
   font-size:clamp(34px,10vw,48px);line-height:1.12;margin:12px 0 2px;opacity:0}
 h1 em{font-style:italic;color:var(--butter)}
 .sub{font-weight:300;font-size:15px;color:rgba(253,247,239,.7);margin-top:8px;opacity:0}
+.sub2{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:16px;line-height:1.65;
+  color:rgba(253,247,239,.85);max-width:340px;margin:14px auto 0;opacity:0}
 body.open .kicker{animation:fadeup .9s ease .5s forwards}
 body.open h1{animation:fadeup 1s ease .75s forwards}
 body.open .sub{animation:fadeup 1s ease 1s forwards}
+body.open .sub2{animation:fadeup 1s ease 1.3s forwards}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 /* moonlit glow behind the bouquet */
 .bouquet-wrap{position:relative;margin-top:6px}
-.glow{position:absolute;left:50%;top:58%;width:120%;height:60%;transform:translate(-50%,-50%);
-  background:radial-gradient(50% 50% at 50% 50%, rgba(232,147,171,.20) 0%, rgba(232,147,171,0) 70%);
-  filter:blur(6px)}
-svg.bouquet{position:relative;width:100%;max-width:420px;display:block;margin:0 auto}
+.glow{position:absolute;left:50%;top:54%;width:140%;height:72%;transform:translate(-50%,-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(232,147,171,.28) 0%, rgba(232,147,171,0) 70%);
+  filter:blur(8px);opacity:.55}
+body.open .glow{animation:glowUp 2.6s ease 3.0s forwards}
+@keyframes glowUp{to{opacity:1;transform:translate(-50%,-50%) scale(1.22)}}
+svg.bouquet{position:relative;width:100%;max-width:500px;display:block;margin:0 auto;
+  filter:drop-shadow(0 18px 30px rgba(10,5,20,.5))}
+
+/* gold dust burst when the crown peony opens */
+.dust{position:absolute;left:50%;top:44%;width:5px;height:5px;border-radius:50%;z-index:3;
+  background:var(--butter);box-shadow:0 0 9px 2px rgba(247,217,156,.6);opacity:0;pointer-events:none;
+  animation:dust 1.6s cubic-bezier(.2,.6,.4,1) forwards;animation-delay:var(--dd)}
+@keyframes dust{
+  0%{opacity:0;transform:translate(-50%,-50%)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3)}
+}
 body.open svg.bouquet{animation:sway 7s ease-in-out 5s infinite}
 @keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
 
@@ -113,24 +129,30 @@ body.open .bloom{animation:bloomIn 1.2s cubic-bezier(.32,1.45,.45,1) forwards}
 body.open .leaf,body.open .sprig{animation:bloomIn 1s cubic-bezier(.32,1.3,.45,1) forwards}
 @keyframes bloomIn{0%{opacity:0;transform:scale(.05) rotate(-30deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 
-body.open .s1{animation-delay:1.0s} body.open .b1{animation-delay:2.2s}
-body.open .s2{animation-delay:1.2s} body.open .b2{animation-delay:2.45s}
-body.open .s3{animation-delay:1.4s} body.open .b3{animation-delay:2.7s}
-body.open .s4{animation-delay:1.6s} body.open .b4{animation-delay:2.95s}
-body.open .s5{animation-delay:1.8s} body.open .b5{animation-delay:3.2s}
-body.open .s6{animation-delay:2.0s} body.open .b6{animation-delay:3.4s}
-body.open .l1{animation-delay:2.5s} body.open .l2{animation-delay:2.7s}
-body.open .l3{animation-delay:2.9s} body.open .l4{animation-delay:3.05s}
+body.open .s1{animation-delay:1.0s} body.open .b1{animation-delay:2.3s}
+body.open .s2{animation-delay:1.15s} body.open .b2{animation-delay:2.5s}
+body.open .s3{animation-delay:1.3s} body.open .b3{animation-delay:2.7s}
+body.open .s4{animation-delay:1.45s} body.open .b4{animation-delay:2.9s}
+body.open .s5{animation-delay:1.6s} body.open .b5{animation-delay:3.15s}
+body.open .s6{animation-delay:1.75s} body.open .b6{animation-delay:2.6s}
+body.open .s7{animation-delay:1.9s} body.open .b7{animation-delay:2.8s}
+body.open .s8{animation-delay:2.05s} body.open .b8{animation-delay:3.4s}
+body.open .s9{animation-delay:2.15s} body.open .b9{animation-delay:3.5s}
+body.open .l1{animation-delay:2.4s} body.open .l2{animation-delay:2.55s}
+body.open .l3{animation-delay:2.7s} body.open .l4{animation-delay:2.85s}
+body.open .l5{animation-delay:3.0s}
 body.open .g1{animation-delay:3.5s} body.open .g2{animation-delay:3.62s}
-body.open .g3{animation-delay:3.74s} body.open .g4{animation-delay:3.86s}
+body.open .g3{animation-delay:3.74s} body.open .g4{animation-delay:2.9s}
+body.open .g5{animation-delay:3.0s}
 .wrapf{opacity:0}
 body.open .wrapf{animation:fadeup .8s ease 1.9s forwards}
 
 /* sparkles */
 .spark{opacity:0;transform-origin:center;transform-box:fill-box}
 body.open .spark{animation:spark 1.4s ease forwards}
-body.open .k1{animation-delay:3.35s} body.open .k2{animation-delay:3.5s}
-body.open .k3{animation-delay:3.65s} body.open .k4{animation-delay:3.8s}
+body.open .k1{animation-delay:3.45s} body.open .k2{animation-delay:3.6s}
+body.open .k3{animation-delay:3.75s} body.open .k4{animation-delay:3.9s}
+body.open .k5{animation-delay:4.05s}
 @keyframes spark{0%{opacity:0;transform:scale(0)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.4)}}
 
 /* ---------- the note ---------- */
@@ -138,7 +160,7 @@ body.open .k3{animation-delay:3.65s} body.open .k4{animation-delay:3.8s}
   border-radius:4px;padding:30px 26px 26px;text-align:left;position:relative;
   box-shadow:0 24px 60px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.06) inset;
   opacity:0;transform:translateY(18px)}
-body.open .note{animation:rise 1s cubic-bezier(.2,.8,.3,1) 4s forwards}
+body.open .note{animation:rise 1s cubic-bezier(.2,.8,.3,1) 4.4s forwards}
 @keyframes rise{to{opacity:1;transform:translateY(0)}}
 .note::before{content:"";position:absolute;inset:10px;border:1px solid rgba(60,43,58,.15);border-radius:2px;pointer-events:none}
 .note .stamp{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
@@ -151,20 +173,41 @@ body.open .note{animation:rise 1s cubic-bezier(.2,.8,.3,1) 4s forwards}
 .note .yours p{font-style:italic;color:#7a5b72}
 .sign{display:block;margin-top:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-deep)}
 
+/* ---------- her garden ---------- */
+.garden-panel{margin:26px auto 0;max-width:420px;text-align:center;
+  background:rgba(253,247,239,.05);border:1px solid rgba(253,247,239,.16);border-radius:6px;
+  padding:20px 18px;opacity:0}
+body.open .garden-panel{animation:fadeup 1s ease 5.2s forwards}
+.gkick{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--lav)}
+.gsub{font-weight:300;font-size:13.5px;line-height:1.65;color:rgba(253,247,239,.75);margin:10px auto 14px;max-width:340px}
+.gbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gbtns button{font-family:'Karla',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--butter);background:transparent;cursor:pointer;
+  border:1px solid rgba(247,217,156,.4);border-radius:3px;padding:12px 18px;min-height:44px;
+  -webkit-tap-highlight-color:transparent}
+.gbtns button:active{background:rgba(247,217,156,.12)}
+.gbtns button:disabled{opacity:.4;cursor:default}
+.gstatus{margin-top:12px;font-size:12px;letter-spacing:.06em;color:var(--lav);min-height:16px}
+.gstem{fill:none;stroke:url(#stemGrad);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:100;transition:stroke-dashoffset 1.4s ease}
+.gd{opacity:0;transform-origin:center;transform-box:fill-box}
+body.open .gd{animation:bloomIn 1s cubic-bezier(.32,1.45,.45,1) forwards}
+#garden.thirsty{filter:saturate(.5) brightness(.85)}
+
 .nextpage{display:inline-block;margin-top:26px;font-family:'Karla',sans-serif;font-size:12.5px;
   letter-spacing:.2em;text-transform:uppercase;color:var(--butter);text-decoration:none;
   border:1px solid rgba(247,217,156,.4);border-radius:3px;padding:13px 22px;opacity:0}
-body.open .nextpage{animation:fadeup 1s ease 5.2s forwards}
+body.open .nextpage{animation:fadeup 1s ease 5.6s forwards}
 footer{position:relative;z-index:2;text-align:center;padding:0 20px 34px;
   font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(253,247,239,.35);
   opacity:0}
-body.open footer{animation:fadeup 1s ease 4.6s forwards}
+body.open footer{animation:fadeup 1s ease 5.0s forwards}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;animation-delay:0s !important}
   .stem{stroke-dashoffset:0}
-  .bloom,.leaf,.sprig,.note,.kicker,h1,.sub,main,footer,.wrapf{opacity:1 !important;transform:none !important}
-  .petal,.fly{display:none}
+  .bloom,.leaf,.sprig,.note,.kicker,h1,.sub,.sub2,main,footer,.wrapf,.gd,.garden-panel{opacity:1 !important;transform:none !important}
+  .petal,.fly,.dust{display:none}
 }
 </style>
 </head>
@@ -196,16 +239,23 @@ body.open footer{animation:fadeup 1s ease 4.6s forwards}
   <p class="kicker">Picked at dusk &middot; carried carefully</p>
   <h1>I'm sorry.<br><em>Truly, fully, out loud.</em></h1>
   <p class="sub">Every one of these bloomed just now, only for you.</p>
+  <p class="sub2">I would do anything to be there with you right now. Since I can't, I figured I'd try to make it feel just as special.</p>
 
   <div class="bouquet-wrap">
     <div class="glow"></div>
-    <svg class="bouquet" viewBox="0 0 340 300" role="img" aria-label="An animated bouquet blooming">
+    <svg class="bouquet" viewBox="0 0 380 340" role="img" aria-label="An animated bouquet blooming">
       <defs>
         <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stop-color="var(--leaf-dark)"/><stop offset="1" stop-color="var(--leaf)"/>
         </linearGradient>
-        <radialGradient id="peony" cx=".5" cy=".45" r=".65">
-          <stop offset="0" stop-color="#f9d3dd"/><stop offset=".55" stop-color="var(--blush-2)"/><stop offset="1" stop-color="var(--rose-dark)"/>
+        <radialGradient id="peonyMain" cx=".5" cy=".42" r=".72">
+          <stop offset="0" stop-color="#fbdde6"/><stop offset=".5" stop-color="#f2a8bf"/><stop offset="1" stop-color="#c76a90"/>
+        </radialGradient>
+        <radialGradient id="peonyDeep" cx=".5" cy=".42" r=".72">
+          <stop offset="0" stop-color="#f4bacb"/><stop offset=".55" stop-color="#d5799d"/><stop offset="1" stop-color="#9e4a70"/>
+        </radialGradient>
+        <radialGradient id="creamG" cx=".5" cy=".42" r=".72">
+          <stop offset="0" stop-color="#fdf7ea"/><stop offset=".6" stop-color="#f2e0c0"/><stop offset="1" stop-color="#d9b98c"/>
         </radialGradient>
         <radialGradient id="butterG" cx=".5" cy=".4" r=".7">
           <stop offset="0" stop-color="#fbe9c4"/><stop offset="1" stop-color="var(--gold)"/>
@@ -213,110 +263,234 @@ body.open footer{animation:fadeup 1s ease 4.6s forwards}
         <radialGradient id="lavG" cx=".5" cy=".4" r=".7">
           <stop offset="0" stop-color="#d5c5e8"/><stop offset="1" stop-color="#9a7fbd"/>
         </radialGradient>
+        <filter id="fs" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0d0716" flood-opacity="0.4"/>
+        </filter>
+        <path id="p38" d="M0 0 C-15.2 -7.6 -16.7 -28.5 0 -38 C16.7 -28.5 15.2 -7.6 0 0 Z"/>
+        <path id="p30" d="M0 0 C-12 -6 -13.2 -22.5 0 -30 C13.2 -22.5 12 -6 0 0 Z"/>
+        <path id="p26" d="M0 0 C-10.4 -5.2 -11.4 -19.5 0 -26 C11.4 -19.5 10.4 -5.2 0 0 Z"/>
+        <path id="p20" d="M0 0 C-8 -4 -8.8 -15 0 -20 C8.8 -15 8 -4 0 0 Z"/>
+        <path id="p16" d="M0 0 C-6.4 -3.2 -7 -12 0 -16 C7 -12 6.4 -3.2 0 0 Z"/>
+        <path id="p12" d="M0 0 C-4.8 -2.4 -5.3 -9 0 -12 C5.3 -9 4.8 -2.4 0 0 Z"/>
+        <path id="pd16" d="M0 0 C-3.8 -3 -4.2 -12 0 -16 C4.2 -12 3.8 -3 0 0 Z"/>
       </defs>
 
       <!-- stems -->
-      <path class="stem s1" d="M170 292 C166 236 152 190 140 138"/>
-      <path class="stem s2" d="M170 292 C176 240 194 200 212 158"/>
-      <path class="stem s3" d="M170 292 C160 244 132 210 106 182"/>
-      <path class="stem s4" d="M170 292 C180 242 208 220 240 202"/>
-      <path class="stem s5" d="M170 292 C170 234 172 176 172 110"/>
-      <path class="stem s6" d="M170 292 C164 250 148 234 122 224"/>
+      <path class="stem s1" d="M190 332 C186 272 166 214 148 154"/>
+      <path class="stem s2" d="M190 332 C196 276 218 222 242 168"/>
+      <path class="stem s3" d="M190 332 C178 278 144 236 114 200"/>
+      <path class="stem s4" d="M190 332 C202 274 236 240 270 218"/>
+      <path class="stem s5" d="M190 332 C190 260 192 182 192 108"/>
+      <path class="stem s6" d="M190 332 C182 288 156 264 130 250"/>
+      <path class="stem s7" d="M190 332 C198 290 226 270 256 260"/>
+      <path class="stem s8" d="M176 282 C170 266 163 250 158 240"/>
+      <path class="stem s9" d="M204 286 C212 272 220 256 226 246"/>
+
+      <!-- eucalyptus sprigs -->
+      <g class="sprig g4">
+        <path d="M150 300 C130 276 118 252 112 228" fill="none" stroke="var(--leaf-deep)" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#7f9a83" opacity=".85">
+          <circle cx="132" cy="278" r="5"/><circle cx="122" cy="260" r="5"/><circle cx="115" cy="244" r="4.6"/><circle cx="111" cy="230" r="4.2"/>
+        </g>
+      </g>
+      <g class="sprig g5">
+        <path d="M232 300 C252 278 262 254 266 234" fill="none" stroke="var(--leaf-deep)" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#7f9a83" opacity=".85">
+          <circle cx="248" cy="280" r="5"/><circle cx="258" cy="262" r="5"/><circle cx="263" cy="246" r="4.6"/><circle cx="266" cy="236" r="4.2"/>
+        </g>
+      </g>
 
       <!-- leaves -->
-      <path class="leaf l1" d="M166 228 C140 220 126 230 120 244 C138 250 158 244 166 228Z" fill="var(--leaf-deep)"/>
-      <path class="leaf l2" d="M175 204 C200 194 216 202 224 216 C204 224 184 220 175 204Z" fill="var(--leaf)"/>
-      <path class="leaf l3" d="M168 252 C148 250 136 258 132 270 C148 274 162 266 168 252Z" fill="var(--leaf-dark)"/>
-      <path class="leaf l4" d="M174 178 C192 168 206 172 214 182 C198 190 182 190 174 178Z" fill="var(--leaf-deep)"/>
+      <g class="leaf l1">
+        <path d="M168 236 C138 226 122 236 116 252 C136 258 158 252 168 236Z" fill="var(--leaf-deep)"/>
+        <path d="M164 238 C148 242 132 246 120 250" fill="none" stroke="rgba(253,247,239,.18)" stroke-width="1"/>
+      </g>
+      <g class="leaf l2">
+        <path d="M178 208 C206 196 224 204 232 220 C210 228 188 224 178 208Z" fill="var(--leaf)"/>
+        <path d="M182 210 C198 212 214 216 228 219" fill="none" stroke="rgba(253,247,239,.18)" stroke-width="1"/>
+      </g>
+      <g class="leaf l3">
+        <path d="M172 262 C150 258 136 266 132 280 C150 284 166 276 172 262Z" fill="var(--leaf-dark)"/>
+      </g>
+      <g class="leaf l4">
+        <path d="M180 178 C200 166 216 170 226 182 C208 192 190 190 180 178Z" fill="var(--leaf-deep)"/>
+      </g>
+      <g class="leaf l5">
+        <path d="M164 190 C146 178 130 180 120 190 C136 200 154 200 164 190Z" fill="var(--leaf)"/>
+      </g>
 
       <!-- baby's breath sprigs -->
       <g class="sprig g1" fill="var(--paper)" opacity=".9">
-        <circle cx="128" cy="120" r="2.4"/><circle cx="118" cy="130" r="2"/><circle cx="136" cy="128" r="1.8"/><circle cx="124" cy="108" r="1.8"/>
+        <circle cx="96" cy="160" r="2.4"/><circle cx="88" cy="170" r="2"/><circle cx="104" cy="168" r="1.8"/><circle cx="92" cy="148" r="1.8"/><circle cx="102" cy="152" r="1.6"/>
       </g>
       <g class="sprig g2" fill="var(--paper)" opacity=".9">
-        <circle cx="228" cy="140" r="2.4"/><circle cx="238" cy="150" r="2"/><circle cx="220" cy="150" r="1.8"/><circle cx="234" cy="128" r="1.8"/>
+        <circle cx="288" cy="186" r="2.4"/><circle cx="296" cy="196" r="2"/><circle cx="280" cy="196" r="1.8"/><circle cx="292" cy="174" r="1.8"/><circle cx="300" cy="184" r="1.6"/>
       </g>
       <g class="sprig g3" fill="var(--paper)" opacity=".85">
-        <circle cx="92" cy="160" r="2.2"/><circle cx="84" cy="172" r="1.9"/><circle cx="100" cy="170" r="1.7"/>
-      </g>
-      <g class="sprig g4" fill="var(--paper)" opacity=".85">
-        <circle cx="252" cy="184" r="2.2"/><circle cx="262" cy="194" r="1.9"/><circle cx="246" cy="196" r="1.7"/>
+        <circle cx="216" cy="128" r="2.2"/><circle cx="224" cy="136" r="1.9"/><circle cx="208" cy="134" r="1.7"/><circle cx="220" cy="118" r="1.7"/>
       </g>
 
       <!-- blooms: outer <g> positions, inner <g> animates -->
-      <g transform="translate(140 132)">
-        <g class="bloom b1">
-          <g fill="url(#peony)">
-            <ellipse cx="0" cy="-16" rx="10" ry="15"/><ellipse cx="15" cy="-5" rx="10" ry="15" transform="rotate(72 15 -5)"/>
-            <ellipse cx="9" cy="13" rx="10" ry="15" transform="rotate(144 9 13)"/><ellipse cx="-9" cy="13" rx="10" ry="15" transform="rotate(216 -9 13)"/>
-            <ellipse cx="-15" cy="-5" rx="10" ry="15" transform="rotate(288 -15 -5)"/>
-          </g>
-          <circle r="9" fill="var(--blush)"/><circle r="4.5" fill="url(#butterG)"/>
-        </g>
-      </g>
+      <g filter="url(#fs)">
 
-      <g transform="translate(212 152)">
-        <g class="bloom b2">
-          <circle r="18" fill="url(#lavG)"/>
-          <g fill="none" stroke="rgba(253,247,239,.5)" stroke-width="1">
-            <circle r="12"/><circle r="6"/>
+        <!-- left peony -->
+        <g transform="translate(148 150) scale(1.12)">
+          <g class="bloom b1">
+            <g fill="url(#peonyMain)">
+              <use href="#p30"/><use href="#p30" transform="rotate(60)"/><use href="#p30" transform="rotate(120)"/>
+              <use href="#p30" transform="rotate(180)"/><use href="#p30" transform="rotate(240)"/><use href="#p30" transform="rotate(300)"/>
+            </g>
+            <g fill="url(#peonyDeep)" transform="rotate(36)">
+              <use href="#p20"/><use href="#p20" transform="rotate(72)"/><use href="#p20" transform="rotate(144)"/>
+              <use href="#p20" transform="rotate(216)"/><use href="#p20" transform="rotate(288)"/>
+            </g>
+            <circle r="6" fill="#f7cfda"/><circle r="3.2" fill="url(#butterG)"/>
           </g>
-          <circle r="3.4" fill="var(--butter)"/>
         </g>
-      </g>
 
-      <g transform="translate(104 176)">
-        <g class="bloom b3">
-          <circle r="19" fill="url(#butterG)"/>
-          <g fill="var(--gold)" opacity=".7">
-            <path d="M-19 0 A19 19 0 0 1 0 -19 L0 0Z"/><path d="M19 0 A19 19 0 0 1 0 19 L0 0Z"/>
+        <!-- right peony -->
+        <g transform="translate(242 164) scale(1.12)">
+          <g class="bloom b2">
+            <g fill="url(#peonyDeep)">
+              <use href="#p26"/><use href="#p26" transform="rotate(60)"/><use href="#p26" transform="rotate(120)"/>
+              <use href="#p26" transform="rotate(180)"/><use href="#p26" transform="rotate(240)"/><use href="#p26" transform="rotate(300)"/>
+            </g>
+            <g fill="url(#peonyMain)" transform="rotate(36)">
+              <use href="#p16"/><use href="#p16" transform="rotate(72)"/><use href="#p16" transform="rotate(144)"/>
+              <use href="#p16" transform="rotate(216)"/><use href="#p16" transform="rotate(288)"/>
+            </g>
+            <circle r="5.5" fill="#f4bacb"/><circle r="3" fill="url(#butterG)"/>
           </g>
-          <circle r="6.5" fill="var(--rose-dark)"/>
         </g>
-      </g>
 
-      <g transform="translate(242 198)">
-        <g class="bloom b4">
-          <g fill="var(--blush)">
-            <ellipse cx="0" cy="-10" rx="7" ry="11"/><ellipse cx="10" cy="-3" rx="7" ry="11" transform="rotate(72 10 -3)"/>
-            <ellipse cx="6" cy="9" rx="7" ry="11" transform="rotate(144 6 9)"/><ellipse cx="-6" cy="9" rx="7" ry="11" transform="rotate(216 -6 9)"/>
-            <ellipse cx="-10" cy="-3" rx="7" ry="11" transform="rotate(288 -10 -3)"/>
+        <!-- cream garden rose -->
+        <g transform="translate(112 196) scale(1.1)">
+          <g class="bloom b3">
+            <g fill="url(#creamG)">
+              <use href="#p26"/><use href="#p26" transform="rotate(60)"/><use href="#p26" transform="rotate(120)"/>
+              <use href="#p26" transform="rotate(180)"/><use href="#p26" transform="rotate(240)"/><use href="#p26" transform="rotate(300)"/>
+            </g>
+            <g fill="url(#creamG)" opacity=".95" transform="rotate(30)">
+              <use href="#p16"/><use href="#p16" transform="rotate(60)"/><use href="#p16" transform="rotate(120)"/>
+              <use href="#p16" transform="rotate(180)"/><use href="#p16" transform="rotate(240)"/><use href="#p16" transform="rotate(300)"/>
+            </g>
+            <circle r="6.5" fill="#f4e7cc"/>
+            <path d="M-4 -1 A4.2 4.2 0 1 1 3 3" fill="none" stroke="#cbb089" stroke-width="1.2" stroke-linecap="round"/>
+            <circle r="1.6" fill="#cbb089"/>
           </g>
-          <circle r="5" fill="url(#butterG)"/>
         </g>
-      </g>
 
-      <!-- crown peony -->
-      <g transform="translate(172 102)">
-        <g class="bloom b5">
-          <g fill="url(#peony)">
-            <ellipse cx="0" cy="-24" rx="14" ry="22"/><ellipse cx="23" cy="-8" rx="14" ry="22" transform="rotate(72 23 -8)"/>
-            <ellipse cx="14" cy="20" rx="14" ry="22" transform="rotate(144 14 20)"/><ellipse cx="-14" cy="20" rx="14" ry="22" transform="rotate(216 -14 20)"/>
-            <ellipse cx="-23" cy="-8" rx="14" ry="22" transform="rotate(288 -23 -8)"/>
+        <!-- lavender pom -->
+        <g transform="translate(272 214) scale(1.08)">
+          <g class="bloom b4">
+            <circle r="19" fill="url(#lavG)"/>
+            <g fill="#c3aede" opacity=".85">
+              <circle cx="0" cy="-12" r="4.5"/><circle cx="8.5" cy="-8.5" r="4.5"/><circle cx="12" cy="0" r="4.5"/>
+              <circle cx="8.5" cy="8.5" r="4.5"/><circle cx="0" cy="12" r="4.5"/><circle cx="-8.5" cy="8.5" r="4.5"/>
+              <circle cx="-12" cy="0" r="4.5"/><circle cx="-8.5" cy="-8.5" r="4.5"/>
+            </g>
+            <g fill="#9a7fbd">
+              <circle cx="0" cy="-12" r="1.4"/><circle cx="8.5" cy="-8.5" r="1.4"/><circle cx="12" cy="0" r="1.4"/>
+              <circle cx="8.5" cy="8.5" r="1.4"/><circle cx="0" cy="12" r="1.4"/><circle cx="-8.5" cy="8.5" r="1.4"/>
+              <circle cx="-12" cy="0" r="1.4"/><circle cx="-8.5" cy="-8.5" r="1.4"/>
+            </g>
+            <circle r="5" fill="#d5c5e8"/><circle r="2" fill="var(--butter)"/>
           </g>
-          <circle r="17" fill="var(--blush-2)"/><circle r="11" fill="#f7cfda"/><circle r="5.5" fill="url(#butterG)"/>
         </g>
-      </g>
 
-      <g transform="translate(124 226)">
-        <g class="bloom b6">
-          <circle r="11" fill="var(--rose-deep)"/><circle r="6.5" fill="var(--blush)"/><circle r="2.8" fill="var(--butter)"/>
+        <!-- crown peony -->
+        <g transform="translate(192 104) scale(1.16)">
+          <g class="bloom b5">
+            <g fill="url(#peonyMain)">
+              <use href="#p38"/><use href="#p38" transform="rotate(60)"/><use href="#p38" transform="rotate(120)"/>
+              <use href="#p38" transform="rotate(180)"/><use href="#p38" transform="rotate(240)"/><use href="#p38" transform="rotate(300)"/>
+            </g>
+            <g fill="url(#peonyDeep)" transform="rotate(30)">
+              <use href="#p30"/><use href="#p30" transform="rotate(60)"/><use href="#p30" transform="rotate(120)"/>
+              <use href="#p30" transform="rotate(180)"/><use href="#p30" transform="rotate(240)"/><use href="#p30" transform="rotate(300)"/>
+            </g>
+            <g fill="url(#peonyMain)" transform="rotate(12)">
+              <use href="#p20"/><use href="#p20" transform="rotate(72)"/><use href="#p20" transform="rotate(144)"/>
+              <use href="#p20" transform="rotate(216)"/><use href="#p20" transform="rotate(288)"/>
+            </g>
+            <circle r="8" fill="#f7cfda"/><circle r="4.5" fill="url(#butterG)"/>
+            <g fill="var(--gold)">
+              <circle cx="0" cy="-7" r="1.3"/><circle cx="6.1" cy="-3.5" r="1.3"/><circle cx="6.1" cy="3.5" r="1.3"/>
+              <circle cx="0" cy="7" r="1.3"/><circle cx="-6.1" cy="3.5" r="1.3"/><circle cx="-6.1" cy="-3.5" r="1.3"/>
+            </g>
+          </g>
         </g>
+
+        <!-- blush daisy -->
+        <g transform="translate(128 246) scale(1.08)">
+          <g class="bloom b6">
+            <g fill="#fdf1f5">
+              <use href="#pd16"/><use href="#pd16" transform="rotate(36)"/><use href="#pd16" transform="rotate(72)"/>
+              <use href="#pd16" transform="rotate(108)"/><use href="#pd16" transform="rotate(144)"/><use href="#pd16" transform="rotate(180)"/>
+              <use href="#pd16" transform="rotate(216)"/><use href="#pd16" transform="rotate(252)"/><use href="#pd16" transform="rotate(288)"/>
+              <use href="#pd16" transform="rotate(324)"/>
+            </g>
+            <circle r="5.5" fill="url(#butterG)"/><circle r="2" fill="#b98d3f"/>
+          </g>
+        </g>
+
+        <!-- butter ranunculus -->
+        <g transform="translate(258 258) scale(1.08)">
+          <g class="bloom b7">
+            <g fill="url(#butterG)">
+              <use href="#p20"/><use href="#p20" transform="rotate(60)"/><use href="#p20" transform="rotate(120)"/>
+              <use href="#p20" transform="rotate(180)"/><use href="#p20" transform="rotate(240)"/><use href="#p20" transform="rotate(300)"/>
+            </g>
+            <g fill="#f0cd8d" transform="rotate(25)">
+              <use href="#p12"/><use href="#p12" transform="rotate(72)"/><use href="#p12" transform="rotate(144)"/>
+              <use href="#p12" transform="rotate(216)"/><use href="#p12" transform="rotate(288)"/>
+            </g>
+            <circle r="4" fill="var(--gold)"/><circle r="1.8" fill="#b98d3f"/>
+          </g>
+        </g>
+
+        <!-- rosebud left -->
+        <g transform="translate(158 236)">
+          <g class="bloom b8">
+            <g transform="rotate(-14)">
+              <use href="#p16" fill="url(#peonyDeep)"/>
+              <use href="#p12" fill="url(#peonyMain)" transform="rotate(8)"/>
+              <path d="M-4 0 C-6 -5 -4 -10 0 -12 M4 0 C6 -5 4 -10 0 -12" fill="none" stroke="var(--leaf-deep)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cy="1" r="2.4" fill="var(--leaf-deep)"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- lavender bud right -->
+        <g transform="translate(226 242)">
+          <g class="bloom b9">
+            <g transform="rotate(12)">
+              <use href="#p16" fill="url(#lavG)"/>
+              <circle cy="1" r="2.4" fill="var(--leaf-deep)"/>
+            </g>
+          </g>
+        </g>
+
       </g>
 
       <!-- sparkles -->
       <g fill="var(--butter)">
-        <path class="spark k1" d="M172 52 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5Z"/>
-        <path class="spark k2" d="M234 96 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2Z"/>
-        <path class="spark k3" d="M104 112 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2Z"/>
-        <path class="spark k4" d="M266 156 l1.6 4.5 4.5 1.6 -4.5 1.6 -1.6 4.5 -1.6 -4.5 -4.5 -1.6 4.5 -1.6Z"/>
+        <path class="spark k1" d="M192 44 l2.8 8 8 2.8 -8 2.8 -2.8 8 -2.8 -8 -8 -2.8 8 -2.8Z"/>
+        <path class="spark k2" d="M262 116 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2Z"/>
+        <path class="spark k3" d="M104 132 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2Z"/>
+        <path class="spark k4" d="M304 156 l1.6 4.5 4.5 1.6 -4.5 1.6 -1.6 4.5 -1.6 -4.5 -4.5 -1.6 4.5 -1.6Z"/>
+        <path class="spark k5" d="M76 208 l1.6 4.5 4.5 1.6 -4.5 1.6 -1.6 4.5 -1.6 -4.5 -4.5 -1.6 4.5 -1.6Z"/>
       </g>
+
+      <!-- her garden: flowers she grows herself land here -->
+      <g id="garden"></g>
 
       <!-- kraft wrap + ribbon -->
       <g class="wrapf">
-        <path d="M170 292 L128 242 C152 256 188 256 212 242 Z" fill="#4b3a5e"/>
-        <path d="M170 292 L140 250 C160 260 180 260 200 250 Z" fill="#5a4670" opacity=".8"/>
-        <g transform="translate(170 268)">
+        <path d="M190 334 L136 268 C162 286 218 286 244 268 Z" fill="#4b3a5e"/>
+        <path d="M190 334 L150 278 C172 290 208 290 230 278 Z" fill="#5a4670" opacity=".85"/>
+        <path d="M170 300 L162 284 M190 306 L190 288 M210 300 L218 284" stroke="rgba(253,247,239,.12)" stroke-width="1"/>
+        <g transform="translate(190 306) scale(1.15)">
           <path d="M0 0 C-10 -8 -22 -6 -24 2 C-16 8 -6 6 0 0Z" fill="var(--rose-deep)"/>
           <path d="M0 0 C10 -8 22 -6 24 2 C16 8 6 6 0 0Z" fill="var(--rose-deep)"/>
           <circle r="4" fill="var(--butter)"/>
@@ -329,7 +503,7 @@ body.open footer{animation:fadeup 1s ease 4.6s forwards}
   <div class="note">
     <span class="stamp">Read me</span>
     <h2>Before anything else &mdash;</h2>
-    <p>I'm sorry. Not a reflex sorry. The kind where I sat with it, replayed it, and understood exactly why it hurt you.</p>
+    <p>I'm sorry. This isn't just another sorry, it's different this time. It's hopefully the last sorry, they've been here for a while. The kind where I sat with it, replayed it, and understood exactly why it hurt you.</p>
     <p>I figured these flowers would work better since they never die and don't attract bugs :)</p>
     <div class="yours">
       <p>I hope we can talk and I can share this moment with you, and Inshallah it turns out to be the moment things start to change for the better. I love you &lt;3</p>
@@ -337,10 +511,21 @@ body.open footer{animation:fadeup 1s ease 4.6s forwards}
     <span class="sign">With my whole heart</span>
   </div>
 
+  <div class="garden-panel">
+    <span class="gkick">Your garden now</span>
+    <p class="gsub">This bouquet is alive, and it's yours. Come back every day or two to water it,
+      plant seeds, and watch new flowers of your own join it. They'll never die, but they do get thirsty.</p>
+    <div class="gbtns">
+      <button id="waterBtn" type="button">&#128167; Water</button>
+      <button id="seedBtn" type="button">&#127793; Plant a seed</button>
+    </div>
+    <p class="gstatus" id="gstatus"></p>
+  </div>
+
   <a class="nextpage" href="draft.html">P.S. — one more thing →</a>
 </main>
 
-<footer>No water needed &middot; blooms forever</footer>
+<footer>Blooms forever &middot; yours to water now</footer>
 
 <script>
 // stars
@@ -364,12 +549,122 @@ function startPetals(){
     p.style.animationDuration=(9+Math.random()*8)+'s';p.style.animationDelay=(Math.random()*10)+'s';
     p.style.transform=`scale(${0.7+Math.random()})`;box.appendChild(p);}
 }
+// gold dust burst as the crown peony opens
+function goldBurst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const w=document.querySelector('.bouquet-wrap');
+  for(let i=0;i<26;i++){
+    const d=document.createElement('div'); d.className='dust';
+    const a=Math.random()*Math.PI*2, r=60+Math.random()*130;
+    d.style.setProperty('--dx',Math.cos(a)*r+'px');
+    d.style.setProperty('--dy',Math.sin(a)*r*0.8+'px');
+    d.style.setProperty('--dd',(Math.random()*0.35)+'s');
+    w.appendChild(d);
+    setTimeout(()=>d.remove(),2600);
+  }
+}
 // open
 document.getElementById('seed').addEventListener('click',()=>{
   document.getElementById('cover').classList.add('gone');
   document.body.classList.add('open');
   startPetals();
+  setTimeout(goldBurst,3200);
 },{once:true});
+
+/* ================= her garden =================
+   Persistent via localStorage on her phone. Seeds she plants grow with
+   waterings on separate days: seed -> sprout -> bloom. His original six
+   never wilt; hers get thirsty after 4 dry days but always recover. */
+const GK='zainy-garden-v1';
+const SLOTS=[
+  {d:'M190 332 C176 268 138 190 100 128', p30:[176,272], p70:[130,180], end:[100,128]},
+  {d:'M190 332 C204 268 246 186 284 124', p30:[204,272], p70:[252,182], end:[284,124]},
+  {d:'M190 332 C168 284 112 244 64 210',  p30:[168,288], p70:[108,242], end:[64,210]},
+  {d:'M190 332 C212 286 268 248 318 214', p30:[212,288], p70:[272,246], end:[318,214]},
+  {d:'M190 332 C182 250 164 150 152 66',  p30:[182,252], p70:[162,148], end:[152,66]},
+  {d:'M190 332 C198 250 220 148 232 64',  p30:[198,252], p70:[222,146], end:[232,64]},
+  {d:'M190 332 C160 312 116 298 80 286',  p30:[160,314], p70:[112,296], end:[80,286]},
+  {d:'M190 332 C222 314 266 300 304 290', p30:[222,314], p70:[268,300], end:[304,290]}
+];
+function gload(){try{const s=JSON.parse(localStorage.getItem(GK));return (s&&s.v===1)?s:{v:1,slots:[],lastWater:null}}catch(e){return {v:1,slots:[],lastWater:null}}}
+function gsave(s){try{localStorage.setItem(GK,JSON.stringify(s))}catch(e){}}
+const gst=gload();
+function dstr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function daysSince(ds){return Math.round((new Date(dstr())-new Date(ds))/864e5)}
+function pickOf(a){return a[Math.floor(Math.random()*a.length)]}
+
+function uses(p,n){let s='';for(let i=0;i<n;i++)s+='<use href="#'+p+'" transform="rotate('+(i*360/n)+')"/>';return s}
+const PALS=[['peonyMain','peonyDeep'],['peonyDeep','peonyMain'],['creamG','peonyMain']];
+const FLOWERS={
+  peony:i=>'<g fill="url(#'+PALS[i][0]+')">'+uses('p26',6)+'</g><g fill="url(#'+PALS[i][1]+')" transform="rotate(36)">'+uses('p16',5)+'</g><circle r="5" fill="#f7cfda"/><circle r="2.6" fill="url(#butterG)"/>',
+  daisy:()=>'<g fill="#fdf1f5">'+uses('pd16',10)+'</g><circle r="5" fill="url(#butterG)"/><circle r="1.8" fill="#b98d3f"/>',
+  pom:()=>'<circle r="14" fill="url(#lavG)"/><g fill="#c3aede" opacity=".85"><circle cy="-9" r="3.5"/><circle cx="6.4" cy="-6.4" r="3.5"/><circle cx="9" r="3.5"/><circle cx="6.4" cy="6.4" r="3.5"/><circle cy="9" r="3.5"/><circle cx="-6.4" cy="6.4" r="3.5"/><circle cx="-9" r="3.5"/><circle cx="-6.4" cy="-6.4" r="3.5"/></g><circle r="4" fill="#d5c5e8"/><circle r="1.6" fill="var(--butter)"/>',
+  ran:()=>'<g fill="url(#butterG)">'+uses('p20',6)+'</g><g fill="#f0cd8d" transform="rotate(25)">'+uses('p12',5)+'</g><circle r="3.4" fill="var(--gold)"/><circle r="1.6" fill="#b98d3f"/>',
+  rose:()=>'<g fill="url(#creamG)">'+uses('p26',6)+'</g><g fill="url(#creamG)" opacity=".95" transform="rotate(30)">'+uses('p16',6)+'</g><circle r="5.5" fill="#f4e7cc"/><circle r="1.4" fill="#cbb089"/>'
+};
+const SEED_M='<circle r="3" fill="#5a4670"/><path d="M0 -2 C-1.5 -6 1.5 -8 0 -11" stroke="var(--leaf)" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+const SPROUT_M='<use href="#p12" fill="var(--leaf-deep)"/><path d="M-1 -3 C-7 -5 -9 -10 -8 -14 C-3 -12 -1 -8 -1 -3Z" fill="var(--leaf)"/><path d="M1 -3 C7 -5 9 -10 8 -14 C3 -12 1 -8 1 -3Z" fill="var(--leaf)"/>';
+
+function renderGarden(newIdx){
+  const g=document.getElementById('garden');
+  let m='';
+  gst.slots.forEach((s,i)=>{
+    const sl=SLOTS[i];
+    const off=s.stage===0?74:(s.stage===1?32:0);
+    const startOff=(i===newIdx)?100:off;
+    m+='<path class="gstem" data-off="'+off+'" pathLength="100" style="stroke-dashoffset:'+startOff+'" d="'+sl.d+'"/>';
+    const dl=(i===newIdx)?0.15:(3.8+i*0.15);
+    if(s.stage===0){
+      m+='<g transform="translate('+sl.p30[0]+' '+sl.p30[1]+')"><g class="gd" style="animation-delay:'+dl+'s">'+SEED_M+'</g></g>';
+    }else if(s.stage===1){
+      m+='<g transform="translate('+sl.p70[0]+' '+sl.p70[1]+')"><g class="gd" style="animation-delay:'+dl+'s">'+SPROUT_M+'</g></g>';
+    }else{
+      m+='<g transform="translate('+sl.end[0]+' '+sl.end[1]+') scale(.92) rotate('+s.rot+')"><g class="gd" style="animation-delay:'+dl+'s" filter="url(#fs)">'+FLOWERS[s.t](s.pal)+'</g></g>';
+    }
+  });
+  g.innerHTML=m;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    g.querySelectorAll('.gstem').forEach(p=>{p.style.strokeDashoffset=p.getAttribute('data-off');});
+  }));
+  g.classList.toggle('thirsty', !!(gst.lastWater && gst.slots.some(s=>s.stage===2) && daysSince(gst.lastWater)>=4));
+}
+function setStatus(html){document.getElementById('gstatus').innerHTML=html;}
+function refreshStatus(){
+  const grown=gst.slots.filter(s=>s.stage===2).length;
+  const growing=gst.slots.length-grown;
+  const bits=[];
+  if(grown)bits.push(grown+(grown===1?' flower':' flowers')+' grown by you');
+  if(growing)bits.push(growing+' growing');
+  if(!gst.slots.length)bits.push('plant your first seed whenever you are ready');
+  if(gst.lastWater && daysSince(gst.lastWater)>=4 && gst.slots.length)bits.push('they missed you');
+  setStatus(bits.join(' &middot; '));
+  const wb=document.getElementById('waterBtn');
+  wb.innerHTML=(gst.lastWater===dstr())?'&#128167; Watered today':'&#128167; Water';
+  const sb=document.getElementById('seedBtn');
+  if(gst.slots.length>=SLOTS.length){sb.disabled=true;sb.innerHTML='&#127793; Garden full &hearts;';}
+}
+document.getElementById('waterBtn').addEventListener('click',()=>{
+  const today=dstr(); let grew=0, bloomed=0;
+  const already=(gst.lastWater===today);
+  gst.slots.forEach(s=>{
+    if(s.stage<2 && s.la!==today){s.stage++; s.la=today; grew++; if(s.stage===2)bloomed++;}
+  });
+  gst.lastWater=today; gsave(gst); renderGarden(-1); goldBurst();
+  if(bloomed)setStatus('a new flower just bloomed, and it is all yours &hearts;');
+  else if(grew)setStatus('your seedling drank every drop');
+  else if(already)setStatus('already watered today, but they loved the attention');
+  else setStatus(pickOf(['they perked right up','the whole bouquet says thank you','fresh and happy again']));
+  setTimeout(refreshStatus,3200);
+});
+document.getElementById('seedBtn').addEventListener('click',()=>{
+  if(gst.slots.length>=SLOTS.length){refreshStatus();return;}
+  gst.slots.push({t:pickOf(Object.keys(FLOWERS)),pal:Math.floor(Math.random()*PALS.length),
+    rot:Math.round(Math.random()*28-14),stage:0,la:null,pd:dstr()});
+  gsave(gst); renderGarden(gst.slots.length-1);
+  setStatus('seed tucked in. come water it tomorrow &hearts;');
+  setTimeout(refreshStatus,3200);
+});
+renderGarden(-1); refreshStatus();
 </script>
 </body>
 </html>
