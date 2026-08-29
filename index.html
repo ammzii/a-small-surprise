@@ -174,7 +174,7 @@ body.open .note{animation:rise 1s cubic-bezier(.2,.8,.3,1) 4.4s forwards}
 .sign{display:block;margin-top:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-deep)}
 
 /* ---------- her garden ---------- */
-.garden-panel{margin:26px auto 0;max-width:420px;text-align:center;
+.garden-panel{margin:10px auto 30px;max-width:420px;text-align:center;
   background:rgba(253,247,239,.05);border:1px solid rgba(253,247,239,.16);border-radius:6px;
   padding:20px 18px;opacity:0}
 body.open .garden-panel{animation:fadeup 1s ease 5.2s forwards}
@@ -514,17 +514,6 @@ body.open footer{animation:fadeup 1s ease 5.0s forwards}
     </svg>
   </div>
 
-  <div class="note">
-    <span class="stamp">Read me</span>
-    <h2>Before anything else &mdash;</h2>
-    <p>I'm sorry. This isn't just another sorry, it's different this time. It's hopefully the last sorry you have to hear for a while. You have dealt with a lot over the years, and it's time for me to give back.</p>
-    <p>This is just a tiny step in the right direction that hopefully I can continue and build on. I figured these flowers would work better since they never die and don't attract bugs :)</p>
-    <div class="yours">
-      <p>I hope we can talk and I can share this moment with you, and Inshallah it turns out to be the moment things start to change for the better. I love you &lt;3</p>
-    </div>
-    <span class="sign">With my whole heart</span>
-  </div>
-
   <div class="garden-panel">
     <span class="gkick">Your garden now</span>
     <p class="gsub">This bouquet is alive, and it's yours. Come back every day or two to water it,
@@ -535,6 +524,17 @@ body.open footer{animation:fadeup 1s ease 5.0s forwards}
       <button id="seedBtn" type="button">&#127793; Plant a seed</button>
     </div>
     <p class="gstatus" id="gstatus"></p>
+  </div>
+
+  <div class="note">
+    <span class="stamp">Read me</span>
+    <h2>Before anything else &mdash;</h2>
+    <p>I'm sorry. This isn't just another sorry, it's different this time. It's hopefully the last sorry you have to hear for a while. You have dealt with a lot over the years, and it's time for me to give back.</p>
+    <p>This is just a tiny step in the right direction that hopefully I can continue and build on. I figured these flowers would work better since they never die and don't attract bugs :)</p>
+    <div class="yours">
+      <p>I hope we can talk and I can share this moment with you, and Inshallah it turns out to be the moment things start to change for the better. I love you &lt;3</p>
+    </div>
+    <span class="sign">With my whole heart</span>
   </div>
 
   <a class="nextpage" href="draft.html">P.S. — one more thing →</a>
@@ -681,7 +681,12 @@ function refreshStatus(){
   const sb=document.getElementById('seedBtn');
   if(gst.slots.length>=SLOTS.length){sb.disabled=true;sb.innerHTML='&#127793; Garden full &hearts;';}
 }
+// keep the bouquet and the buttons in the same frame while the action plays
+function frameGarden(){
+  try{document.querySelector('.garden-panel').scrollIntoView({behavior:'smooth',block:'end'});}catch(e){}
+}
 document.getElementById('waterBtn').addEventListener('click',()=>{
+  frameGarden();
   const today=dstr(); let grew=0, bloomed=0;
   const already=(gst.lastWater===today);
   gst.slots.forEach(s=>{
@@ -702,6 +707,7 @@ document.getElementById('waterBtn').addEventListener('click',()=>{
   setTimeout(refreshStatus,3200);
 });
 document.getElementById('seedBtn').addEventListener('click',()=>{
+  frameGarden();
   if(gst.slots.length>=SLOTS.length){refreshStatus();return;}
   gst.slots.push({t:pickOf(Object.keys(FLOWERS)),pal:Math.floor(Math.random()*PALS.length),
     rot:Math.round(Math.random()*28-14),stage:0,la:null,pd:dstr()});
