@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="🏈 THE DRAFT IS LIVE">
+<meta property="og:description" content="10 teams. 12 rounds. One name.">
+<title>The Draft</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07101f; --navy-2:#0e1c33; --steel:#16263f;
+  --volt:#c8f542; --volt-2:#9fdc16;
+  --red:#ff3b47; --gold:#ffcb3d; --white:#f4f8ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy);-webkit-text-size-adjust:100%}
+body{
+  font-family:'Barlow Condensed',system-ui,sans-serif;
+  background:var(--navy);color:var(--white);
+  min-height:100dvh;overflow-x:hidden;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+}
+
+/* ---------- start gate ---------- */
+#gate{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:22px;text-align:center;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 80% at 50% 20%, #14263f 0%, var(--navy) 70%);
+  transition:opacity .6s ease,visibility .6s}
+#gate.gone{opacity:0;visibility:hidden}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:'Karla';font-size:12px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+#gate h1{font-family:'Archivo Black';font-size:clamp(34px,11vw,60px);line-height:.95;
+  letter-spacing:-.02em;text-transform:uppercase}
+#gate h1 span{color:var(--volt);display:block}
+#gate p{font-family:'Karla';font-size:14px;color:rgba(244,248,255,.6);max-width:290px;line-height:1.6}
+#go{font-family:'Archivo Black';font-size:19px;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--volt);color:#0b1220;border:0;border-radius:4px;padding:18px 34px;cursor:pointer;
+  box-shadow:0 0 0 0 rgba(200,245,66,.6);animation:pump 1.6s ease-in-out infinite}
+@keyframes pump{0%,100%{box-shadow:0 0 0 0 rgba(200,245,66,.5);transform:scale(1)}
+  50%{box-shadow:0 0 0 16px rgba(200,245,66,0);transform:scale(1.04)}}
+
+/* ---------- broadcast chrome ---------- */
+.shell{position:relative;z-index:2;max-width:520px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-bottom:2px solid var(--volt);padding-bottom:8px;margin-bottom:14px}
+.bar .name{font-family:'Archivo Black';font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+.bar .rd{font-family:'Karla';font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--volt)}
+
+/* clock */
+.clockrow{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.clock{font-family:'Archivo Black';font-size:clamp(40px,13vw,64px);line-height:1;color:var(--volt);
+  font-variant-numeric:tabular-nums}
+.onclock{font-family:'Karla';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,248,255,.55)}
+
+/* pick card */
+.card{position:relative;background:linear-gradient(160deg,var(--steel),var(--navy-2));
+  border:1px solid rgba(200,245,66,.25);border-radius:6px;overflow:hidden;
+  padding:16px;display:flex;gap:14px;align-items:center;min-height:132px}
+.card::after{content:"";position:absolute;inset:0;background:var(--white);opacity:0;pointer-events:none}
+.card.flash::after{animation:flashx .45s ease}
+@keyframes flashx{0%{opacity:.85}100%{opacity:0}}
+.card.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.9) rotate(-1.5deg)}100%{transform:scale(1) rotate(0)}}
+
+.shot{width:92px;height:150px;border-radius:4px;flex:0 0 auto;overflow:hidden;position:relative;
+  background:linear-gradient(160deg,#2b3f5f,#16263f);border:1px solid rgba(200,245,66,.35)}
+.shot img{width:100%;height:100%;object-fit:contain;background:#0b1220;display:block}
+.card{min-height:170px}
+.shot .fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;font-family:'Archivo Black';font-size:30px;color:var(--volt)}
+.shot .fallback small{font-family:'Karla';font-size:8.5px;letter-spacing:.12em;color:rgba(244,248,255,.5);
+  text-transform:uppercase;font-weight:600}
+.meta{min-width:0;flex:1}
+.tag{display:inline-block;font-family:'Karla';font-size:9.5px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;background:var(--volt);color:#0b1220;padding:3px 8px;border-radius:2px;margin-bottom:7px}
+.pname{font-family:'Archivo Black';font-size:clamp(26px,8.5vw,38px);line-height:.95;text-transform:uppercase;
+  letter-spacing:-.01em;word-break:break-word}
+.ppos{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--volt);margin-top:5px}
+.pteam{font-family:'Karla';font-size:12px;color:rgba(244,248,255,.6);margin-top:5px}
+
+/* ticker of past picks */
+.board{margin-top:14px;border-top:1px solid rgba(244,248,255,.12);padding-top:10px;
+  max-height:190px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:5px}
+.row{display:flex;gap:9px;align-items:baseline;font-size:14px;
+  animation:slidein .3s ease;white-space:nowrap;overflow:hidden}
+@keyframes slidein{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.row .n{font-family:'Karla';font-size:10px;color:rgba(244,248,255,.4);width:44px;flex:0 0 auto;letter-spacing:.06em}
+.row .t{color:rgba(244,248,255,.55);flex:0 0 auto;font-weight:600}
+.row .p{color:var(--volt);font-weight:700;letter-spacing:.03em}
+
+/* analyst chatter */
+.chatter{margin-top:12px;font-family:'Karla';font-size:12.5px;line-height:1.55;color:rgba(244,248,255,.7);
+  min-height:42px;border-left:2px solid var(--red);padding-left:11px;font-style:italic}
+
+/* intensity effects */
+body.shake{animation:shake .16s linear infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.5px)}
+  50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1.5px)}100%{transform:translate(0,0)}}
+body.shake2{animation:shake2 .1s linear infinite}
+@keyframes shake2{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(4px,-3px) rotate(.35deg)}
+  50%{transform:translate(-4px,2px) rotate(-.35deg)}75%{transform:translate(3px,3px) rotate(.2deg)}100%{transform:translate(0,0)}}
+#strobe{position:fixed;inset:0;z-index:5;pointer-events:none;background:var(--volt);opacity:0}
+#strobe.hit{animation:strobe .12s ease}
+@keyframes strobe{0%{opacity:.28}100%{opacity:0}}
+
+/* confetti + finale */
+#confetti{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.conf{position:absolute;width:9px;height:14px;top:-20px;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(115vh) rotate(720deg);opacity:.15}}
+
+#finale{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:16px;text-align:center;padding:30px 24px;
+  background:radial-gradient(120% 90% at 50% 40%, rgba(11,18,32,.93), rgba(7,16,31,.99));
+  opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 1.1s}
+#finale.show{opacity:1;visibility:visible}
+#finale .stat{font-family:'Karla';font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--volt)}
+#finale h2{font-family:'Archivo Black';font-size:clamp(36px,12vw,66px);line-height:.94;text-transform:uppercase;
+  letter-spacing:-.02em;text-shadow:0 0 40px rgba(200,245,66,.35)}
+#finale h2 em{font-style:normal;color:var(--volt);display:block}
+#finale .heart{font-size:26px;color:var(--red);animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#finale p{font-family:'Karla';font-size:14.5px;line-height:1.7;color:rgba(244,248,255,.75);max-width:320px}
+#finale .back{margin-top:6px;font-family:'Karla';font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--volt);text-decoration:none;border-bottom:1px solid rgba(200,245,66,.4);padding-bottom:3px}
+
+@media (prefers-reduced-motion:reduce){
+  body.shake,body.shake2{animation:none}
+  .conf{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="strobe"></div>
+<div id="confetti"></div>
+
+<!-- ========== start gate ========== -->
+<div id="gate">
+  <span class="live"><span class="dot"></span>Live now</span>
+  <h1>The 2026<br>Draft<span>is on</span></h1>
+  <p>10 teams. 12 rounds. Turn your sound on for this one.</p>
+  <button id="go">▶ Start the draft</button>
+</div>
+
+<!-- ========== broadcast ========== -->
+<div class="shell">
+  <div class="bar">
+    <div class="name">🏈 The Zainy Bowl</div>
+    <div class="rd" id="rdlabel">Round 1 of 12</div>
+  </div>
+
+  <div class="clockrow">
+    <div class="clock" id="clock">0:08</div>
+    <div class="onclock" id="onclock">On the clock — Team 1</div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="shot">
+      <div class="fallback" id="fb">Z<small>Photo pending</small></div>
+      <img id="shot" alt="" style="display:none">
+    </div>
+    <div class="meta">
+      <span class="tag" id="tag">Round 1 · Pick 1</span>
+      <div class="pname" id="pname">Zainy</div>
+      <div class="ppos" id="ppos">WR1 · Overall #1</div>
+      <div class="pteam" id="pteam">Selected by Team 1</div>
+    </div>
+  </div>
+
+  <div class="chatter" id="chatter">"We're underway. Team 1 is on the clock…"</div>
+
+  <div class="board" id="board"></div>
+</div>
+
+<!-- ========== finale ========== -->
+<div id="finale">
+  <span class="stat">120 picks · 120 times · 0 hesitation</span>
+  <h2>I'd pick you<em>every time</em></h2>
+  <div class="heart">♥</div>
+  <p>Every round. Every team. Every year. There was never anyone else on my board.</p>
+  <a class="back" href="index.html">← back to your flowers</a>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const TEAMS = ["Team 1","Team 2","Team 3","Team 4","Team 5",
+               "Team 6","Team 7","Team 8","Team 9","Team 10"];
+const POS = ["WR1","QB1","RB1","TE1","FLEX","CAPTAIN","MVP","WR1","QB1","RB1","TE1","MVP"];
+const LINES = [
+  "Wow. Zainy at 1.01. Chalk pick, honestly.",
+  "Team 2 doesn't even hesitate — Zainy again.",
+  "Wait. Can they do that? They're all taking the same person.",
+  "Third round and the board has ONE name on it.",
+  "Commissioner's phone is ringing off the hook.",
+  "Nobody has drafted a defense. Nobody cares.",
+  "This is unprecedented. Ten GMs, one name.",
+  "I've covered this league twenty years. Never seen it.",
+  "THEY'RE STILL TAKING HER. EVERY. SINGLE. PICK.",
+  "The board is broken. The board is BROKEN.",
+  "SOMEONE DRAFT LITERALLY ANYONE ELSE!!",
+  "IT'S UNANIMOUS. IT WAS ALWAYS GOING TO BE."
+];
+const ROUNDS = 12;
+
+/* ---------------- sound (generated, no files) ---------------- */
+let AC=null, master=null;
+function initAudio(){
+  try{
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = 0.0001; master.connect(AC.destination);
+  }catch(e){ AC=null; }
+}
+function crowd(level){          // filtered noise swell = crowd roar
+  if(!AC) return;
+  const dur = 0.55;
+  const buf = AC.createBuffer(1, AC.sampleRate*dur, AC.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1);
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const bp = AC.createBiquadFilter(); bp.type='bandpass';
+  bp.frequency.value = 500 + level*700; bp.Q.value = 0.7;
+  const g = AC.createGain();
+  const peak = Math.min(0.06 + level*0.16, 0.5);
+  g.gain.setValueAtTime(0.0001, AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(peak, AC.currentTime+0.06);
+  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+dur);
+  src.connect(bp); bp.connect(g); g.connect(master); src.start();
+}
+function horn(level){           // air horn for the late rounds
+  if(!AC || level < 0.45) return;
+  const o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+  o1.type='sawtooth'; o2.type='sawtooth';
+  o1.frequency.value = 233; o2.frequency.value = 349;
+  const peak = Math.min(0.05 + level*0.1, 0.22);
+  g.gain.setValueAtTime(0.0001, AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(peak, AC.currentTime+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+0.42);
+  o1.connect(g); o2.connect(g); g.connect(master);
+  o1.start(); o2.start(); o1.stop(AC.currentTime+0.45); o2.stop(AC.currentTime+0.45);
+}
+function setLoud(level){        // master volume climbs across the draft
+  if(!AC) return;
+  const v = Math.min(0.12 + level*0.9, 1);
+  master.gain.setTargetAtTime(v, AC.currentTime, 0.3);
+}
+
+/* ---------------- elements ---------------- */
+const $ = id => document.getElementById(id);
+const card=$('card'), board=$('board'), strobe=$('strobe');
+
+/* photos: cycles through whatever files are sitting next to this page */
+const PHOTOS = ['zainy.jpg','zainy2.jpg'];
+const img = $('shot'), fb = $('fb');
+img.onload = () => { img.style.display='block'; fb.style.display='none'; };
+img.onerror = () => { img.style.display='none'; fb.style.display='flex'; };
+PHOTOS.forEach(src => { const p = new Image(); p.src = src; });   // preload
+function showPhoto(i){ img.src = PHOTOS[i % PHOTOS.length]; }
+showPhoto(0);
+
+/* ---------------- draft engine ---------------- */
+let round=1, teamIdx=0, overall=1;
+
+function delayFor(r){                       // speeds up hard
+  return Math.max(150, 1000 * Math.pow(0.82, r-1));
+}
+function pick(){
+  const level = (round-1)/(ROUNDS-1);       // 0 → 1 intensity
+  const team = TEAMS[teamIdx];
+  showPhoto(overall - 1);
+
+  // headline card
+  $('tag').textContent = `Round ${round} · Pick ${teamIdx+1}`;
+  $('ppos').textContent = `${POS[(round-1)%POS.length]} · Overall #${overall}`;
+  $('pteam').textContent = `Selected by ${team}`;
+  $('rdlabel').textContent = `Round ${round} of ${ROUNDS}`;
+  $('onclock').textContent = `On the clock — ${TEAMS[(teamIdx+1)%10]}`;
+  $('clock').textContent = `0:0${Math.max(1, 8 - round)}`.slice(0,4);
+  card.classList.remove('flash','pop'); void card.offsetWidth;
+  card.classList.add('flash','pop');
+
+  // ticker
+  const row = document.createElement('div');
+  row.className='row';
+  row.innerHTML = `<span class="n">${round}.${String(teamIdx+1).padStart(2,'0')}</span>
+                   <span class="t">${team}</span><span class="p">ZAINY</span>`;
+  board.appendChild(row);
+  while(board.children.length > 9) board.removeChild(board.firstChild);
+
+  // sound + shake
+  crowd(level); horn(level); setLoud(level);
+  if(level > 0.3){ strobe.classList.remove('hit'); void strobe.offsetWidth; strobe.classList.add('hit'); }
+  if(level > 0.35 && level <= 0.7) document.body.className='shake';
+  else if(level > 0.7) document.body.className='shake2';
+
+  // advance
+  teamIdx++;
+  overall++;
+  if(teamIdx >= 10){
+    teamIdx = 0;
+    $('chatter').textContent = `"${LINES[Math.min(round-1, LINES.length-1)]}"`;
+    round++;
+  }
+
+  if(round > ROUNDS){ return finish(); }
+  setTimeout(pick, delayFor(round));
+}
+
+function finish(){
+  document.body.className='';
+  $('clock').textContent='0:00';
+  $('onclock').textContent='Draft complete';
+  $('chatter').textContent='"…that\'s a wrap. Unanimous."';
+  if(AC){ master.gain.setTargetAtTime(0.0001, AC.currentTime, 0.7); }
+  burst();
+  setTimeout(()=> $('finale').classList.add('show'), 500);
+}
+
+function burst(){
+  const box=$('confetti');
+  const tones=['#c8f542','#ffcb3d','#ff3b47','#f4f8ff','#9fdc16'];
+  for(let i=0;i<90;i++){
+    const c=document.createElement('div'); c.className='conf';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=tones[i%tones.length];
+    c.style.animationDuration=(2.2+Math.random()*2.4)+'s';
+    c.style.animationDelay=(Math.random()*1.2)+'s';
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    box.appendChild(c);
+  }
+}
+
+$('go').addEventListener('click', ()=>{
+  initAudio();
+  if(AC && AC.state==='suspended') AC.resume();
+  $('gate').classList.add('gone');
+  setTimeout(pick, 700);
+}, {once:true});
+</script>
+</body>
+</html>
