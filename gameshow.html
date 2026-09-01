@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050538">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="ZEOPARDY! 🎤">
+<meta property="og:description" content="Five categories. One board. Everything about us.">
+<title>Zeopardy!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   EDIT YOUR GAME HERE — everything she sees lives in this block.
+   q = the clue read aloud, a = the correct answer revealed.
+   All 15 answers were confirmed by Ammad on 2026-09-01.
+   ============================================================ */
+const GAME = {
+  title: "ZEOPARDY!",
+  tagline: "Five categories. One board. Everything about us.",
+  players: ["Zainy", "Ammad"],
+  prize: "Winner picks the food. Loser plans the whole date night around it.",
+  categories: [
+    {
+      name: "All About Zainy",
+      clues: [
+        { v: 100, q: "Zainy's mood instantly improves the moment this food shows up.",
+                  a: "Chocolate cake" },
+        { v: 200, q: "If Zainy has the remote, this is what we're all watching.",
+                  a: "Selling Sunset" },
+        { v: 300, q: "Zainy's signature move when she's mad but pretending she isn't.",
+                  a: "Trick question. Zainy does not pretend. You will know." }
+      ]
+    },
+    {
+      name: "Us: The Lore",
+      clues: [
+        { v: 100, q: "This is how we first started talking.",
+                  a: "A weekend in Dallas when everyone was out of town" },
+        { v: 200, q: "The first thing Zainy ever noticed about Ammad.",
+                  a: "That he looked like Ali Abbas" },
+        { v: 300, q: "The exact moment Ammad knew Zainy was different.",
+                  a: "When Zainy came to visit during COVID and surprised him at a boba place" }
+      ]
+    },
+    {
+      name: "Who's More Likely?",
+      clues: [
+        { v: 100, q: "More likely to fall asleep mid-FaceTime and deny it the next day.",
+                  a: "Ammad" },
+        { v: 200, q: "More likely to say \"I'm not hungry\" and then eat half of the other one's food.",
+                  a: "Zainy" },
+        { v: 300, q: "More likely to lose the argument and still get the apology.",
+                  a: "Zainy" }
+      ]
+    },
+    {
+      name: "Food Court",
+      clues: [
+        { v: 100, q: "When asked \"where do you want to eat,\" Zainy's first answer is always this.",
+                  a: "Yo-Yos" },
+        { v: 200, q: "The one food Ammad could eat every single day without complaint.",
+                  a: "Pizza" },
+        { v: 300, q: "Our official shared order — the thing we always end up getting.",
+                  a: "Fried rice or noodles" }
+      ]
+    },
+    {
+      name: "The Little Things",
+      clues: [
+        { v: 100, q: "The little thing Zainy does when she's really excited about something.",
+                  a: "She smiles and does a little giggle" },
+        { v: 200, q: "The one thing Zainy is always stealing from Ammad.",
+                  a: "Coke" },
+        { v: 300, q: "Word for word, this was the very first text between us.",
+                  a: "A happy birthday message, from Ammad to Zainy" }
+      ]
+    }
+  ]
+};
+/* ================== end of editable block ================== */
+</script>
+
+<style>
+:root{
+  --jblue:#060ce9; --jblue-2:#0a0aa8; --jnavy:#050538; --jdark:#03031f;
+  --gold:#ffcc00; --gold-2:#e8b400; --white:#f6f7ff; --dim:#8f93c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--jnavy);-webkit-text-size-adjust:100%}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--jnavy);color:var(--white);
+  min-height:100dvh;overflow-x:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  padding:calc(12px + env(safe-area-inset-top)) 10px calc(90px + env(safe-area-inset-bottom));
+  padding-left:max(10px, env(safe-area-inset-left));padding-right:max(10px, env(safe-area-inset-right))}
+
+/* ---------- start screen ---------- */
+#start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:16px;text-align:center;padding:28px;
+  background:radial-gradient(120% 90% at 50% 20%, #101078 0%, var(--jnavy) 65%, var(--jdark) 100%);
+  transition:opacity .6s ease,visibility .6s}
+#start.gone{opacity:0;visibility:hidden}
+#start .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+#start h1{font-family:'Archivo Black';font-size:clamp(46px,15vw,84px);line-height:.95;
+  letter-spacing:-.01em;color:var(--white);text-shadow:0 4px 0 #020217, 0 8px 30px rgba(0,0,0,.6)}
+#start h1 span{color:var(--gold)}
+#start .tag{font-size:14.5px;color:var(--dim);max-width:300px;line-height:1.6}
+#startBtn{font-family:'Archivo Black';font-size:17px;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--gold);color:#141400;border:0;border-radius:4px;padding:16px 32px;cursor:pointer;
+  margin-top:8px;min-height:48px;box-shadow:0 6px 0 var(--gold-2)}
+#startBtn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--gold-2)}
+#start .host{font-size:12px;color:var(--dim);font-style:italic}
+
+/* ---------- board ---------- */
+.bar{max-width:640px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:2px solid var(--gold);padding-bottom:6px}
+.bar .t{font-family:'Archivo Black';font-size:16px;letter-spacing:.02em}
+.bar .t span{color:var(--gold)}
+.bar .sub{font-family:'Karla';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+#board{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cat{background:linear-gradient(180deg,#0d0dbd,var(--jblue-2));border:1px solid #1b1bd0;border-radius:4px;
+  min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Barlow Condensed';font-weight:700;font-size:clamp(9px,2.6vw,14px);line-height:1.15;
+  letter-spacing:.05em;text-transform:uppercase;padding:5px 3px;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.tile{background:linear-gradient(180deg,var(--jblue),#0505c2);border:1px solid #1b1bd0;border-radius:4px;
+  min-height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-family:'Archivo Black';font-size:clamp(15px,4.6vw,26px);color:var(--gold);
+  text-shadow:0 3px 0 rgba(0,0,0,.45);transition:transform .12s ease}
+.tile:active{transform:scale(.95)}
+.tile.used{background:#0a0a46;border-color:#14145a;color:#2c2c7a;cursor:default;text-shadow:none}
+.tile.used::after{content:"✓";font-family:'Karla';font-size:13px;color:#3d3d8f;position:absolute}
+.tile{position:relative}
+.tile.used span{visibility:hidden}
+
+/* ---------- clue overlay ---------- */
+#clue{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:18px;text-align:center;
+  padding:calc(24px + env(safe-area-inset-top)) 26px calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 90% at 50% 30%, #0d0dbd 0%, var(--jblue-2) 55%, #05055e 100%)}
+#clue.show{display:flex;animation:cluein .3s ease}
+@keyframes cluein{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+#clueCat{font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold)}
+#clueVal{font-family:'Archivo Black';font-size:15px;color:rgba(246,247,255,.55)}
+#clueText{font-family:'Barlow Condensed';font-weight:600;font-size:clamp(24px,6.8vw,40px);
+  line-height:1.25;max-width:560px;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+#answerText{font-family:'Karla';font-weight:700;font-size:clamp(17px,5vw,24px);color:var(--gold);
+  max-width:520px;line-height:1.45;display:none}
+#answerText.show{display:block;animation:cluein .3s ease}
+.cluebtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.cluebtns button{font-family:'Karla';font-weight:700;font-size:13px;letter-spacing:.1em;
+  text-transform:uppercase;border-radius:4px;padding:13px 18px;min-height:46px;cursor:pointer;
+  border:1px solid rgba(246,247,255,.35);background:rgba(3,3,31,.35);color:var(--white)}
+#revealBtn{background:var(--gold);color:#141400;border:0;font-family:'Archivo Black';letter-spacing:.05em}
+.awardZ{border-color:var(--gold) !important;color:var(--gold) !important}
+
+/* ---------- score bar ---------- */
+#scores{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;justify-content:center;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(5,5,56,0),var(--jdark) 35%)}
+.chip{flex:1;max-width:220px;background:#0a0a5c;border:1px solid #1b1bd0;border-radius:6px;
+  padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.chip .n{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.chip .s{font-family:'Archivo Black';font-size:17px;color:var(--gold)}
+.chip.neg .s{color:#ff5b6a}
+
+/* ---------- finale ---------- */
+#finale{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;text-align:center;padding:30px 26px;
+  background:radial-gradient(120% 90% at 50% 30%, #101078 0%, var(--jnavy) 60%, var(--jdark) 100%)}
+#finale.show{display:flex;animation:cluein .5s ease}
+#finale .stat{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+#finale h2{font-family:'Archivo Black';font-size:clamp(30px,10vw,54px);line-height:1;text-shadow:0 4px 0 #020217}
+#finale p{font-size:15px;color:var(--dim);max-width:320px;line-height:1.65}
+#finale .prize{color:var(--white);font-weight:700;background:#0a0a5c;border:1px solid #1b1bd0;
+  border-radius:6px;padding:14px 18px;font-size:14.5px;max-width:340px;line-height:1.6}
+#confetti{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.conf{position:absolute;width:8px;height:13px;top:-20px;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(115vh) rotate(680deg);opacity:.1}}
+
+@media (prefers-reduced-motion:reduce){
+  .conf{display:none}
+  #clue.show,#finale.show,#answerText.show{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- start -->
+<div id="start">
+  <span class="eyebrow">Live from the couch</span>
+  <h1 id="titleEl"></h1>
+  <p class="tag" id="tagEl"></p>
+  <button id="startBtn" type="button">&#9658; Play</button>
+  <p class="host">hosted by the guy who made your flowers</p>
+</div>
+
+<!-- board -->
+<div class="bar">
+  <div class="t" id="barTitle"></div>
+  <div class="sub" id="remaining"></div>
+</div>
+<div id="board"></div>
+
+<!-- clue overlay -->
+<div id="clue">
+  <div id="clueCat"></div>
+  <div id="clueVal"></div>
+  <div id="clueText"></div>
+  <div id="answerText"></div>
+  <div class="cluebtns" id="preReveal">
+    <button id="revealBtn" type="button">Reveal answer</button>
+    <button id="backBtn" type="button">&larr; Back to board</button>
+  </div>
+  <div class="cluebtns" id="postReveal" style="display:none">
+    <button class="awardZ" id="awardP0" type="button"></button>
+    <button class="awardZ" id="awardP1" type="button"></button>
+    <button id="awardNone" type="button">Nobody got it</button>
+  </div>
+</div>
+
+<!-- scores -->
+<div id="scores">
+  <div class="chip" id="chip0"><span class="n"></span><span class="s">$0</span></div>
+  <div class="chip" id="chip1"><span class="n"></span><span class="s">$0</span></div>
+</div>
+
+<div id="confetti"></div>
+
+<!-- finale -->
+<div id="finale">
+  <span class="stat" id="finStat"></span>
+  <h2 id="finTitle"></h2>
+  <p id="finLine"></p>
+  <div class="prize" id="finPrize"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* ---- tiny sounds, unlocked by the Play tap ---- */
+let AC=null;
+function initAudio(){try{
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended')AC.resume();
+}catch(e){AC=null}}
+function tone(f,d,type,vol){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(vol||0.18,AC.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+(d||0.3));
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||0.3)+0.05)}
+const ding=()=>{tone(880,.35,'sine',.2);setTimeout(()=>tone(1320,.4,'sine',.16),120)};
+const womp=()=>{tone(220,.4,'sawtooth',.08);setTimeout(()=>tone(160,.5,'sawtooth',.08),150)};
+const pop=()=>tone(520,.12,'triangle',.12);
+
+/* ---- setup from GAME config ---- */
+$('titleEl').innerHTML=GAME.title.replace(/!/,'<span>!</span>');
+$('tagEl').textContent=GAME.tagline;
+$('barTitle').innerHTML=GAME.title.replace(/!/,'<span>!</span>');
+const scores=[0,0];
+GAME.players.forEach((p,i)=>{
+  document.querySelector('#chip'+i+' .n').textContent=p;
+  $('awardP'+i).textContent=p+' got it';
+});
+
+const board=$('board');
+GAME.categories.forEach(c=>{
+  const h=document.createElement('div');h.className='cat';h.textContent=c.name;board.appendChild(h);
+});
+const tiles=[];
+for(let r=0;r<3;r++){
+  GAME.categories.forEach((c,ci)=>{
+    const t=document.createElement('div');t.className='tile';
+    t.innerHTML='<span>$'+c.clues[r].v+'</span>';
+    t.addEventListener('click',()=>openClue(ci,r,t));
+    board.appendChild(t);tiles.push(t);
+  });
+}
+let done=0;
+function updateRemaining(){$('remaining').textContent=(15-done)+' clues left'}
+updateRemaining();
+
+/* ---- clue flow ---- */
+let cur=null;
+function openClue(ci,r,tile){
+  if(tile.classList.contains('used'))return;
+  cur={ci,r,tile};
+  const c=GAME.categories[ci], cl=c.clues[r];
+  $('clueCat').textContent=c.name;
+  $('clueVal').textContent='$'+cl.v;
+  $('clueText').textContent=cl.q;
+  $('answerText').textContent=cl.a;
+  $('answerText').classList.remove('show');
+  $('preReveal').style.display='flex';
+  $('postReveal').style.display='none';
+  $('clue').classList.add('show');
+  pop();
+}
+$('revealBtn').addEventListener('click',()=>{
+  $('answerText').classList.add('show');
+  $('preReveal').style.display='none';
+  $('postReveal').style.display='flex';
+});
+$('backBtn').addEventListener('click',()=>{ $('clue').classList.remove('show'); cur=null; });
+function award(pi){
+  const cl=GAME.categories[cur.ci].clues[cur.r];
+  if(pi>=0){scores[pi]+=cl.v;ding();}else{womp();}
+  GAME.players.forEach((p,i)=>{
+    const chip=$('chip'+i);
+    chip.querySelector('.s').textContent='$'+scores[i];
+    chip.classList.toggle('neg',scores[i]<0);
+  });
+  cur.tile.classList.add('used');
+  done++;updateRemaining();
+  $('clue').classList.remove('show');
+  cur=null;
+  if(done>=15)setTimeout(finale,600);
+}
+$('awardP0').addEventListener('click',()=>award(0));
+$('awardP1').addEventListener('click',()=>award(1));
+$('awardNone').addEventListener('click',()=>award(-1));
+
+/* ---- finale ---- */
+function finale(){
+  const z=scores[0],a=scores[1];
+  const tie=z===a, zwin=z>a;
+  $('finStat').textContent=GAME.players[0]+' $'+z+' · '+GAME.players[1]+' $'+a;
+  $('finTitle').textContent=tie?"It's a tie!":(zwin?GAME.players[0]+' wins!':GAME.players[1]+' wins!');
+  $('finLine').textContent=tie?'Which honestly checks out. Same team anyway.':'The board has spoken. No appeals.';
+  $('finPrize').textContent=GAME.prize;
+  $('finale').classList.add('show');
+  burst();
+  tone(660,.3,'sine',.18);setTimeout(()=>tone(880,.3,'sine',.18),180);setTimeout(()=>tone(1100,.55,'sine',.2),360);
+}
+function burst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=$('confetti'),tones=['#ffcc00','#f6f7ff','#4d9fff','#ff5b6a','#e8b400'];
+  for(let i=0;i<80;i++){const c=document.createElement('div');c.className='conf';
+    c.style.left=Math.random()*100+'vw';c.style.background=tones[i%tones.length];
+    c.style.animationDuration=(2.4+Math.random()*2.4)+'s';c.style.animationDelay=(Math.random()*1)+'s';
+    c.style.transform='rotate('+Math.random()*360+'deg)';box.appendChild(c);}
+}
+
+$('startBtn').addEventListener('click',()=>{
+  initAudio();
+  $('start').classList.add('gone');
+  ding();
+},{once:true});
+</script>
+</body>
+</html>
